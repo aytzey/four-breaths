@@ -1,0 +1,309 @@
+#pragma once
+// The valley's own shaders (World/*); the materials are put together in engine/Tools/paints_world.py. Tiles: x east, y south, 2 m each.
+float2 NefesTile(float3 At) { return float2(At.y, -At.x) / 200 + 64; }
+void NefesPick(inout float4 Best, float W, float I) { if (W > Best.x) Best = float4(W, I, Best.xy); else if (W > Best.z) Best.zw = float2(W, I); }
+/** How much of a colour is leaf, olive ones too: bark is redder, stone and ice are bluer. */
+float NefesGreen(float3 C) { const float2 K = C.rb / (C.g + .004); return saturate((1.25 - K.x) * 6) * saturate((.62 - K.y) * 6); }
+
+/** The dark stone of Ember (kinds 1 and 2) is painted with violet in it; in the blue shade of a morning it looked like spilt ink. Its moss stays green. */
+float3 NefesEmber(float3 C, float Kind) { return Kind == 1 || Kind == 2 ? C * lerp(float3(1.32, 1.15, .78), 1, NefesGreen(C)) : C; }
+/** The two kinds of ground that are strongest here, one growing into the other along its brush strokes. Grass is what the eight painted kinds leave.
+ *  Tone: what the stones and the trodden earth of a people look like, a quarter of it. Paved: how much of this is laid or trodden. */
+float3 NefesGround(Texture2DArray Kinds, SamplerState KindsS, Texture2D A, SamplerState AS, Texture2D B, SamplerState BS, Texture2D Tone, SamplerState ToneS, float3 At, float4 Window, out float Paved)
+{
+	const float2 T = NefesTile(At), M = (T - Window.xy) * Window.z;
+	const float4 a = A.Sample(AS, M), b = B.Sample(BS, M);
+	float4 Best = float4(1 - dot(a, 1) - dot(b, 1), 0, -1, 0);
+	NefesPick(Best, a.x, 1); NefesPick(Best, a.y, 2); NefesPick(Best, a.z, 3); NefesPick(Best, a.w, 4);
+	NefesPick(Best, b.x, 5); NefesPick(Best, b.y, 6); NefesPick(Best, b.z, Window.w < 1 ? 9 : 7); NefesPick(Best, b.w, 8);
+	const float2 Uv = T * .25 * Window.w;
+	const float3 One = Kinds.Sample(KindsS, float3(Uv, Best.y)).rgb, Two = Kinds.Sample(KindsS, float3(Uv, Best.w)).rgb;
+	// Each stroke counts by how it stands out in its own picture (the mean of each is known), or white snow would cut into everything with a hard edge.
+	static const float Mean[10] = { .203, .129, .113, .428, .257, .749, .536, .367, .384, .149 };
+	const float2 Laid = step(6.5, Best.wy) * step(Best.wy, 8.5);       // laid stones end at a line, what grew has a wide rim
+	const float Share = saturate((Best.x - Best.z) * lerp(1.1, 2, max(Laid.x, Laid.y)) + (dot(One, .333) / Mean[int(Best.y)] - dot(Two, .333) / Mean[int(Best.w)]) * 1.1 + .5);
+	Paved = Window.w < 1 ? 0 : lerp(Laid.x, Laid.y, Share);
+	return lerp(NefesEmber(Two, Best.w), NefesEmber(One, Best.y), Share) * lerp(1, Tone.Sample(ToneS, T / 128).rgb * 4, Paved);
+}
+/** Grass is no carpet: washes some metres wide, cool and deep here, light and dry there, and blossoms strewn in groups where it is light. */
+float3 NefesMeadow(float3 C, Texture2D Brush, SamplerState BrushS, Texture2D Wave, SamplerState WaveS, float2 T, float4 Year)
+{
+	const float G = NefesGreen(C), N = Wave.Sample(WaveS, T * .019).b * .6 + Wave.Sample(WaveS, T * .071 + .3).b * .4;
+	C *= lerp(1, lerp(float3(.68, .80, .84), float3(1.17, 1.10, .92), smoothstep(.40, .70, N)), G);
+	const float3 F = Brush.Sample(BrushS, T * .23).rgb;
+	return lerp(C, lerp(float3(.86, .85, .80), float3(.90, .62, .12), F.b), F.g * G * smoothstep(.52, .66, N) * (1 - Year.z) * .9);
+}
+/** Cliffs: the painted wall from the two sides it can be seen from. */
+float3 NefesWall(Texture2D Wall, SamplerState WallS, float3 At, float3 Up, float Often)
+{
+	At *= Often / 900;
+	float2 W = pow(abs(Up.xy) + .02, 4); W /= W.x + W.y;
+	return Wall.Sample(WallS, float2(At.y, -At.z)).rgb * W.x + Wall.Sample(WallS, float2(At.x + .41, -At.z)).rgb * W.y;
+}
+/** The year where somebody holds warm hands over it: the snow goes, from the middle outwards, with a ragged rim. Warm: place, reach in cm, how much. */
+float4 NefesThaw(float4 Year, float3 At, float4 Warm)
+{
+	if (Warm.w > .001) Year.w *= smoothstep(.45, .95, length(At.xy - Warm.xy) / max(Warm.z, 1) + .34 * (NefesNoise(At.xy / 95) - .5) + .16 * (NefesNoise(At.xy / 31) - .5) + 1 - Warm.w);
+	return Year;
+}
+/** What the four elements do to this place (NefesGround.cpp, Sign): damp, tired or foul, the root of the snow's depth, smoke. Pushed about, so that no tile shows. */
+float4 NefesSigns(Texture2D Signs, SamplerState SignsS, float2 T)
+{
+	T += (float2(NefesNoise(T * 1.3), NefesNoise(T.yx * 1.3 + 17)) - .5) * 1.4 + (float2(NefesNoise(T * 4.1), NefesNoise(T.yx * 4.1 + 5)) - .5) * .5;
+	return Signs.SampleLevel(SignsS, T / 128, 0);
+}
+/** The picture of the signs ends with the map. What its rim shows (the texture is clamped) goes on for 60 m and fades into dry soil and the mean snow, or a straight line would run through the land. 0 on the map, 1 out there. */
+float NefesBeyond(float2 T) { return smoothstep(0, 30, max(abs(T.x - 64), abs(T.y - 64)) - 64); }
+/** How far low plants have gone under what snow lies here: from about 10 cm none is seen. */
+float NefesUnder(Texture2D Signs, SamplerState SignsS, float3 At) { const float S = NefesSigns(Signs, SignsS, NefesTile(At)).b; return smoothstep(.03, .12, S * S); }
+/** Soil that is dry, damp or mud, and soil that gave too much; ice, the only ground that is bluer than red, is none. Grain: 0 to 1, some noise. */
+float3 NefesSoil(float3 C, float4 S, float Grain, float Paved)
+{
+	const float R = Grain - .5, Soil = 1 - smoothstep(0, .12, C.b - C.r), Bare = Soil * (1 - .75 * Paved), Mud = smoothstep(.80, .90, S.r + R * .35) * Bare, Tired = smoothstep(.12, .70, S.g + R * .7) * Bare;
+	C = lerp(C, (dot(C, .333) * .9 + .06) * float3(1.28, 1.06, .66), .65 * smoothstep(.40, .10, S.r + R * .3) * Bare);
+	C = lerp(C, (dot(C, .333) * .50 + .17) * float3(1.18, 1.0, .78), Tired * .8);
+	C *= lerp(1, float3(.64, .65, .72), smoothstep(.56, .80, S.r + R * .3) * Soil);
+	return lerp(C, float3(.115, .080, .056) * (.6 + 1.1 * Grain), Mud * .85);
+}
+/** What the year and the weather do to the ground and the leaves. Year: green of spring, -, gold of autumn, snow. */
+float3 NefesYear(float3 C, float4 Year, float Up, float Lie, float Ever = 0, float Drift = .5)
+{
+	Year.w = max(Year.w, Ever);
+	const float G = NefesGreen(C);
+	C = lerp(C, dot(C, float3(.4, .5, .1)) * float3(1.95, 1.0, .26), G * Year.z * saturate(.34 + .7 * Lie));       // the ground turns less than the trees
+	C = lerp(C, C * float3(.98, 1.02, .97), G * Year.x);
+	return lerp(C, lerp(float3(.46, .56, .80), float3(.80, .85, .92), smoothstep(.25, .62, Drift)), smoothstep(.45, .75, Year.w * (.80 + .5 * Lie) * saturate(Up * 2.2 - 1.1)));
+}
+/** Shadows of clouds that wander over the valley. */
+float NefesShade(Texture2D Wave, SamplerState WaveS, float3 At, float Time, float Cover, float Day)
+{
+	const float N = Wave.SampleLevel(WaveS, NefesTile(At) * .0085 + Time * float2(.0011, .0005), 0).b;
+	return 1 - .30 * saturate(Day * 2) * smoothstep(.62 - Cover * .22, .78 - Cover * .22, N);
+}
+/** Four breaths as four colours that flow. */
+float4 NefesBreath(Texture2D Field, SamplerState FieldS, float2 T, float Time, float On)
+{
+	const float4 F = Field.SampleLevel(FieldS, T / 128 + .0025 * sin(T.yx * 1.7 + Time * .6), 0) * 5;
+	const float4 Full = saturate((F - .15) / 1.85);      // full where it is enough for a union (2)
+	const float4 Wave = .75 + .25 * sin(F * 6.28 - Time * 1.4 + float4(0, 1.6, 3.1, 4.7));
+	const float4 W = Full * Full * Wave;
+	const float Sum = dot(W, 1) + .0001;
+	const float3 C = (W.x * float3(1, .22, .08) + W.y * float3(.08, .38, 1) + W.z * float3(.32, .62, .08) + W.w * float3(1, .86, .42)) / Sum;
+	return float4(C, On * .72 * saturate(Sum * 3.2));
+}
+
+/** Water that looks painted: bottom seen through it, deeper colour with depth, slow light on it, foam at the shore. rgb, a: how much sky lies on it. */
+float4 NefesWater(Texture2D Height, SamplerState HeightS, Texture2D Wave, SamplerState WaveS, Texture2DArray Kinds, SamplerState KindsS, float3 At, float3 Eye, float4 Dye, float Time, float3 Deep, float3 Shallow, out float3 Normal)
+{
+	const float2 T = NefesTile(At);
+	const float Cold = Dye.g;      // around Akar the water is dark (NefesWater.cpp)
+	Shallow = lerp(Shallow, float3(.014, .078, .150), Cold);
+	const float2 W1 = Wave.Sample(WaveS, T * .083 + Time * float2(.008, .005)).rg - .5, W2 = Wave.Sample(WaveS, T * .21 - Time * float2(.013, -.009)).rg - .5;
+	const float2 Slope = W1 + W2 * .7;
+	Normal = normalize(float3(-Slope.y * .55, Slope.x * .55, 1));
+	const float2 Seen = T + Slope * .5;
+	const float Open = 12 * smoothstep(80, 94, max(abs(T.x - 64), abs(T.y - 64)));      // out there nobody measured: deep sea
+	const float Depth = max(At.z / 100 - Height.SampleLevel(HeightS, (Seen + 32) / 192, 0).r, 0) + Open, Still = max(At.z / 100 - Height.SampleLevel(HeightS, (T + 32) / 192, 0).r, 0) + Open;
+	const float Light = Wave.Sample(WaveS, T * .31 + Slope * .35 + Time * .006).a;
+	float3 Ground = Kinds.Sample(KindsS, float3(Seen * .25, 6)).rgb * lerp(float3(.8, .95, .95), Shallow * 1.5, .35) * (1 - .55 * Cold);
+	Ground += Light * .22 * exp(-Depth * 1.1);
+	float3 C = lerp(Ground, lerp(Shallow, Deep, 1 - exp(-Depth * .42)), 1 - exp(-Depth * 1.5));
+	C *= .92 + .22 * (W1.x + W2.y + .5);
+	C = lerp(C, float3(.11, .43, .40), Dye.r * .8);                                   // hot springs are milky and green
+	// Two lines of foam that breathe, and a rim that never leaves the shore.
+	const float N = Wave.SampleLevel(WaveS, T * .13 + Time * .004, 0).b, Line = frac(Still * 2.1 - Time * .11 + N * 1.3);
+	const float Pool = step(10, At.z);      // still water above the sea: no surf, only a thin pale rim, or it looks like a bubble when seen flat
+	const float Foam = smoothstep(.20, .06, Still * (1 + 2 * Pool) + N * .12 - .05) * (1 - .6 * Pool) + smoothstep(.80, .97, Line) * smoothstep(.62, .12, Still) * smoothstep(.35, .6, N) * .8 * (1 - Pool);
+	C = lerp(C, float3(.93, .97, .97), saturate(Foam) * (1 - Dye.r * .6));
+	const float3 V = normalize(Eye - At);
+	return float4(C, (.03 + .55 * pow(1 - saturate(dot(V, Normal)), 4)) * (1 - saturate(Foam)));
+}
+/** The sun or the moon on the water: small painted lights, not one big spot. */
+float NefesGlitter(float3 At, float3 Eye, float3 Normal, float3 Sun)
+{
+	const float3 H = normalize(normalize(Eye - At) + Sun);
+	return smoothstep(.55, .9, pow(saturate(dot(normalize(float3(Normal.xy * 1.8, Normal.z)), H)), 90));
+}
+
+/** How dense a chain of mountains is here; the picture is ink on white, its feet end a fifth over the lower border. */
+float NefesChain(Texture2D Ink, SamplerState InkS, float U, float Up, float Tall, float Foot) { return saturate((.96 - Ink.SampleLevel(InkS, float2(U, saturate(.8 - (Up - Foot) / Tall)), 0).g) * 1.5); }
+
+/** Sky, clouds and three chains of painted mountains with mist between them, on the inside of a big ball. */
+float3 NefesSky(Texture2D Cloud, SamplerState CloudS, Texture2D Near1, SamplerState NearS, Texture2D Far1, SamplerState FarS, Texture2D Wave, SamplerState WaveS, float3 Way, float Time, float4 Sun, float4 SunColor, float4 Top, float4 Low, float4 Awake)
+{
+	const float Az = atan2(Way.y, Way.x) / 6.28318, Up = Way.z, Night = SunColor.w;
+	// From the warm rim over rose into the blue: mixed at once they would be grey.
+	const float K0 = saturate(Up * 2.3), K1 = K0 * (2 - K0);
+	float3 C = lerp(Low.rgb, Top.rgb, K1) + K1 * (1 - K1) * (Low.rgb + Top.rgb) * float3(.62, .22, .42);
+	const float Near = saturate(dot(Way, Sun.xyz));
+	C += SunColor.rgb * (pow(Near, 6) * .16 + pow(Near, 60) * .3) * (1 - Night * .7);
+	C = lerp(C, SunColor.rgb * lerp(2.2, 1.6, Night), smoothstep(lerp(.9988, .9993, Night), lerp(.9992, .9996, Night), Near));
+	if (Night > .02)
+	{
+		const float2 S = float2(Az * 190, Up * 60), G = floor(S);
+		const float R = NefesGrain(G), D = length(frac(S) - .5 - .3 * float2(NefesGrain(G + 7), NefesGrain(G + 13)) + .15);
+		C += Night * step(.86, R) * smoothstep(.16 * (R - .3), 0, D) * (.6 + .4 * sin(Time * (1 + R * 2) + R * 60)) * saturate(Up * 5) * float3(.9, .95, 1);
+		// The northern lights over Akar, and all over the sky once its spring sings.
+		const float A = Az * 26 + sin(Az * 40 + Time * .07) * .8, F = Wave.SampleLevel(WaveS, float2(A * .11 + Time * .004, Time * .006), 0).b, Rays = Wave.SampleLevel(WaveS, float2(A * .6 + Time * .01, .3), 0).b;
+		const float Foot = .07 + F * .15, Curtain = smoothstep(Foot - .02, Foot + .03, Up) * exp(-max(Up - Foot, 0) * 7) * (.3 + 1.1 * Rays) * smoothstep(.25, .55, F);
+		C += (.25 + Awake.y) * (.35 + .65 * saturate(.6 - dot(Way.xy, float2(.7, .7)))) * Night * Curtain * lerp(float3(.08, .80, .45), float3(.40, .28, .95), saturate((Up - Foot) * 6)) * .8;
+	}
+	const float Drift = Time * .0006;
+	const float K = Cloud.SampleLevel(CloudS, float2(Az * 7 + Drift * 7, .90 - Up * 1.9), 0).r * saturate(Up * 14) * step(Up, .46), Body = smoothstep(.04, .55, K) * smoothstep(.95 - Low.w, 1.2 - Low.w, Wave.SampleLevel(WaveS, float2(Az * 2 + Drift * 2, .7), 0).b + .35);
+	// The painted light of a cloud: its bright side takes the sun, its foot the rose of the rim.
+	const float3 Shade = lerp(Low.rgb, Top.rgb, .45) * float3(.95, .80, .95), Lit = SunColor.rgb * lerp(1.15, .16, Night) + Low.rgb * .25;
+	C = lerp(C, lerp(Shade, Lit, smoothstep(.55, .92, K) * (.75 + .5 * Near)), Body * .95);
+	const float3 Hill = Top.rgb * .55 + Low.rgb * .10;
+	C = lerp(C, lerp(Low.rgb, Hill, .42), NefesChain(Far1, FarS, Az * 4, Up, .30, .015));
+	C = lerp(C, lerp(Low.rgb, Hill, .62), NefesChain(Far1, FarS, .37 - Az * 5, Up, .23, .0));
+	C = lerp(C, lerp(Low.rgb, Hill, .85), NefesChain(Near1, NearS, Az * 5, Up, .19, -.01));
+	// Under the horizon nothing but haze, of the colour of the fog (NefesSky.cpp): the far sea and land end in it without an edge.
+	return lerp(C, lerp(Low.rgb, Top.rgb, .38) * float3(1, 1.06, 1.16), saturate(-Up * 25));
+}
+
+/** Light for what makes none of its own and gets none: steam, clouds, foam. */
+float3 NefesSoftLight(float3 C, float4 Sun, float4 SunColor, float3 Top, float3 Low) { return C * (SunColor.rgb * Sun.w * .62 + lerp(Low, Top, .4) * .62 + .02); }
+
+/** Mist that lies where the land is low, before the picture is finished: behind what one looks at the feet of cliffs and woods sink into it and their heads stand out, ridge after ridge.
+ *  Floor: the mean height of the land around each place (NefesGround, Valley). Focus: cm to what one looks at. */
+float3 NefesMist(float3 C, Texture2D Floor, SamplerState FloorS, Texture2D Wave, SamplerState WaveS, float3 At, float3 Eye, float Time, float Focus, float4 Sun, float4 SunColor, float3 Top, float3 Low, float4 Air, Texture2D Signs, SamplerState SignsS, float On)
+{
+	// Smoke that found no way out lies between the houses, not above their roofs.
+	[branch] if (On > .5)
+	{
+		const float2 P = NefesTile(At), Drift = Time * float2(.0031, .0017);
+		const float Thick = max(abs(P.x - 64), abs(P.y - 64)) < 64 ? Signs.SampleLevel(SignsS, P / 128, 0).a : 0;
+		if (Thick > .01)
+		{
+			const float Veil = Wave.SampleLevel(WaveS, P * .037 + Drift, 0).b * .6 + Wave.SampleLevel(WaveS, P * .11 - Drift * 1.7, 0).b * .4, High = At.z / 100 - Floor.SampleLevel(FloorS, (P + 192) / 512, 0).r;
+			C = lerp(C, NefesSoftLight(float3(.60, .56, .54), Sun, SunColor, Top, Low), saturate(Thick * 1.2) * smoothstep(.26, .74, Veil + Thick * .2) * smoothstep(7, 1.5, High) * saturate(length(At - Eye) / 2500) * .6);
+		}
+	}
+	const float Far = length(At - Eye), From = max(Focus * 1.05, 2600), Behind = smoothstep(From, From * 1.4 + 3800, Far) * step(Far, 200000);
+	if (Behind <= 0) return C;
+	const float2 T = NefesTile(At);
+	const float Bank = Wave.SampleLevel(WaveS, T * float2(.0105, .0165) + Time * float2(.0009, .0004), 0).b * .62 + Wave.SampleLevel(WaveS, T * float2(.036, .052) - Time * float2(.0011, .0006), 0).b * .38;
+	const float Up = At.z / 100 - Floor.SampleLevel(FloorS, (T + 192) / 512, 0).r;
+	const float Lying = saturate((lerp(-2, 9, Bank) - Up) / 6) * smoothstep(.38, .66, Bank);
+	const float Much = saturate(.52 + .4 * Air.w + .22 * SunColor.w + .5 * saturate(.36 - Sun.z)) * .92;
+	return lerp(C, SunColor.rgb * Sun.w * .42 + lerp(Low, Top, .35) * .88, Lying * Behind * Much);
+}
+
+float3 NefesCloudRise(Texture2D Wave, SamplerState WaveS, float3 At, float Time)
+{
+	const float2 T = NefesTile(At);
+	return float3(0, 0, ((Wave.SampleLevel(WaveS, T * .021 + Time * .0016, 0).b + Wave.SampleLevel(WaveS, T * .055 - Time * .0021, 0).b * .5) - .75) * 620);
+}
+/** The sea of clouds: heaps of soft light that part around the pillars. */
+float4 NefesClouds(Texture2D Height, SamplerState HeightS, Texture2D Wave, SamplerState WaveS, float3 At, float3 Eye, float Time, float4 Sun, float4 SunColor, float3 Top, float3 Low)
+{
+	const float2 T = NefesTile(At), M = (T + 32) / 192;
+	const float Bottom = any(M != saturate(M)) ? -16 : Height.SampleLevel(HeightS, M, 0).r;
+	const float Big = Wave.Sample(WaveS, T * .021 + Time * .0016).b, Small = Wave.Sample(WaveS, T * .09 + Time * .003).b, Fine = Wave.Sample(WaveS, T * .31 - Time * .004).b;
+	const float Heap = Big * .55 + Small * .3 + Fine * .15, D = At.z / 100 - Bottom;
+	const float2 Slope = Wave.Sample(WaveS, T * .045 + Time * .002).rg - .5;
+	const float Lit = saturate(.42 + (Heap - .5) * 2.1 + dot(Slope, float2(Sun.y, -Sun.x)) * 1.3);
+	const float3 C = lerp(lerp(Top, Low, .45) * .85 + SunColor.rgb * Sun.w * .16, SunColor.rgb * Sun.w * .95 + Low * .30 + Top * .08, Lit);
+	return float4(lerp(C, Low, saturate(length(At - Eye) / 52000 - .12)), smoothstep(.2, 3.4, D + (Heap - .5) * 5));
+}
+/** Molten rock that hardly moves: a dark skin, bright where it breaks; at the banks and the end of a tongue (Dye.g 0) it is cold. */
+float3 NefesLava(Texture2D Wave, SamplerState WaveS, float3 At, float2 Uv, float4 Dye, float Time, float Night)
+{
+	const float2 T = NefesTile(At), D = Wave.Sample(WaveS, T * .09 + Time * .004).rg - .5;
+	const float Skin = Wave.Sample(WaveS, T * .17 + D * .5 - Time * .003).b, Crack = Wave.Sample(WaveS, T * .23 + D * .7).a;
+	const float Bank = max(Dye.g, smoothstep(.10, .75, (1 - abs(Uv.x * 2 - 1)) * Dye.b + (Skin - .5) * .5));
+	const float Hot = saturate(smoothstep(.62, .38, Skin) + Crack * .7) * Bank;
+	return lerp(float3(.040, .026, .030), lerp(float3(.80, .10, .015), float3(1.35, .50, .10), Hot * Hot), saturate(Bank * .3 + Hot * .9)) * lerp(1.15, 1.0, Night);
+}
+/** A stream or a fall. Dye: hot, -, ends, how steep. Uv: across, metres along. */
+float4 NefesStream(Texture2D Wave, SamplerState WaveS, float2 Uv, float4 Dye, float Time, float4 Sun, float4 SunColor, float3 Top, float3 Low)
+{
+	const float Steep = Dye.a, Run = Time * lerp(.9, 3.2, Steep);
+	const float A = Wave.Sample(WaveS, float2(Uv.x * .35, (Uv.y - Run) * lerp(.10, .045, Steep))).b, B = Wave.Sample(WaveS, float2(Uv.x * .9 + .4, (Uv.y - Run * 1.35) * lerp(.16, .06, Steep))).b;
+	const float Foam = smoothstep(lerp(.62, .40, Steep), lerp(.80, .62, Steep), A * .6 + B * .5), Edge = 1 - abs(Uv.x * 2 - 1);
+	const float Mid = smoothstep(.05, .65, Edge + (A - .5) * .5);
+	float3 C = lerp(lerp(float3(.20, .38, .40), float3(.36, .60, .56), Dye.r), lerp(float3(.045, .15, .21), float3(.14, .42, .42), Dye.r), Mid) * (.8 + .4 * B);
+	C = lerp(C, float3(.90, .97, .98), saturate(Foam * lerp(.55, .95, Steep) + smoothstep(.30, .05, Edge) * .35));
+	return float4(NefesSoftLight(C, Sun, SunColor, Top, Low), Dye.b * smoothstep(0, .28, Edge + (A - .5) * .3) * .94);
+}
+
+/** A round soft leaf that always looks at the eye. Who: phase, size, rise, kind (World/NefesSky.cpp). */
+/** Dabs of the brush on the leaves, one tone each, about 0 to 1 with .5 as the mean; far away they melt into one. At: where the leaf hangs before the wind moves it. */
+float NefesDabs(Texture2D Brush, SamplerState BrushS, float3 At, float3 N, float Away)
+{
+	const float3 W = abs(N);
+	return Brush.SampleLevel(BrushS, (W.z > .6 ? At.xy : W.x > W.y ? At.yz : At.xz) / 460, log2(max(Away * 2.1 * View.ViewSizeAndInvSize.z / View.ViewToClip[0][0], 1)) - .3).r;
+}
+float NefesPuffAge(float4 Who, float Time) { const float Life = Who.w > 1.5 && Who.w < 2.5 ? 34 : 3 + Who.z * .75; return frac(Time / Life + Who.x); }
+float3 NefesPuffMove(float2 Corner, float4 Who, float3 Near, float Time, float4 Air)
+{
+	// Mist that lies in the valley is gone where one stands in it.
+	if (Who.w > 4.5) Who.y *= smoothstep(2600, 5200, length(Near));
+	const float Age = NefesPuffAge(Who, Time), Size = Who.y * (Who.w > 3.5 || (Who.w > 1.5 && Who.w < 2.5) ? 1 : .45 + .85 * Age);
+	const float Turn = Who.x * 40 + Time * .05 * (Who.x > .5 ? 1 : -1);
+	const float2 C = Who.w < .5 ? Corner * float2(.6, 1.7) : float2(Corner.x * cos(Turn) - Corner.y * sin(Turn), Corner.x * sin(Turn) + Corner.y * cos(Turn));      // steam stands in thin veils
+	const float3 Drift = float3(.35, 1, 0) * Air.x * Who.z * (Age * Age * .7 + .1 * Age) + float3(sin(Time * .3 + Who.x * 30), cos(Time * .23 + Who.x * 50), 0) * Who.y * .12;
+	return (ResolvedView.ViewRight * C.x * Size + ResolvedView.ViewUp * C.y * Size * (Who.w > 4.5 || (Who.w > 1.5 && Who.w < 2.5) ? .42 : 1) + Drift + float3(0, 0, Who.z * Age)) * 100;
+}
+float4 NefesPuff(Texture2D Wave, SamplerState WaveS, float2 Corner, float4 Who, float Whose, float4 Awake, float Time, float4 Sun, float4 SunColor, float3 Top, float3 Low, float4 Air)
+{
+	if (Who.w < .5) Corner.x *= 1 + .5 * sin(Corner.y * 2.6 + Who.x * 40 + Time * .5) * Corner.y;
+	const float Age = NefesPuffAge(Who, Time), N = Wave.Sample(WaveS, Corner * (Who.w < .5 ? float2(.10, .20) : Who.w > 3.5 && Who.w < 4.5 ? .16 : .12) + Who.x * 7 + (Who.w > 3.5 ? Time * .003 : Age * .06)).b, Torn = Wave.Sample(WaveS, Corner * .33 - Who.x * 5 - Time * .006).b;
+	const float Round = saturate(1 - length(Corner)), Shape = smoothstep(.20, .95, Round * 1.2 + (N - .5) * 1.5 + (Torn - .5) * .8) * smoothstep(0, .45, Round);
+	const bool bMist = Who.w > 1.5 && Who.w < 2.5, bSmoke = Who.w > .5 && Who.w < 1.5;
+	const float Dense = bMist ? Air.w * .5 * sin(Age * 3.1416) : Who.w > 4.5 ? (Who.y < 9 ? .24 : .40) : Who.w > 3.5 ? .9 : bSmoke ? .50 * saturate(Age * 7) * pow(1 - Age, 1.2) : .40 * saturate(Age * 6) * (1 - Age);
+	const float3 C = bSmoke ? lerp(float3(1.25, .50, .22), float3(.46, .40, .44), saturate(Age * 4)) : Who.w > 4.5 ? float3(.92, .97, 1.08) : float3(.96, .97, 1);
+	return float4(NefesSoftLight(C * (.82 + .36 * N), Sun, SunColor, Top, Low), Shape * Dense * (Whose < .5 ? 1 : saturate(dot(Awake, abs(Whose - float4(1, 2, 3, 4)) < .5))));
+}
+
+/** One of many drops or flakes in a box around the eye. Move: metres a second down, half width, half length, sway. */
+float3 NefesDrop(float3 At, float2 Corner, float3 Luck, float3 Eye, float Time, float4 Move, float Share, float4 Air)
+{
+	const float Box = 30;
+	const float3 Speed = float3(Air.x * .8, Air.x * 2.6, -Move.x * (.8 + .4 * Luck.x)), Mid = Eye / 100 + ResolvedView.ViewForward * Box * .42;
+	float3 P = Mid + (frac(Luck.zxy * float3(7.31, 5.17, 3.73) + Speed * Time / Box - Mid / Box + .5) - .5) * Box;
+	P += float3(sin(Time * (1 + Luck.y) + Luck.z * 6.3), cos(Time * (1.2 + Luck.z) + Luck.y * 6.3), 0) * Move.w * .35;
+	const float3 Long = Move.x > 5 ? normalize(-Speed) : ResolvedView.ViewUp, Wide = normalize(cross(Long, ResolvedView.ViewForward));
+	const float Size = step(Luck.x, Share) * saturate((length(P - Eye / 100) - 5) / 4);
+	return (P + (Wide * Corner.x * Move.y + Long * Corner.y * Move.z) * Size) * 100 - At;
+}
+
+/** How a called wind bends what stands at a place: level, 1 is a strong breath. Gust: place in cm, the way it goes times how strong. It comes in waves and leaves a wake behind it. */
+float2 NefesGust(float3 At, float Time, float4 Gust, float4 Gust2)
+{
+	float2 R = 0;
+	for (int i = 0; i < 2; ++i)
+	{
+		const float4 G = i ? Gust2 : Gust; const float Much = length(G.zw); if (Much < .01) continue;
+		const float2 D = At.xy - G.xy, Go = G.zw / Much; const float Along = dot(D, Go), Aside = dot(D, float2(-Go.y, Go.x)), Far = Along / (Along > 0 ? 210 : 620);
+		R += G.zw * exp(-Aside * Aside / 62000 - Far * Far) * (.72 + .28 * sin(Along * .017 - Time * 9 + Aside * .006));
+	}
+	return R;
+}
+/** Grass that is laid over shows its pale side: the breeze is seen running over a meadow in long strokes. */
+float3 NefesLaid(float3 C, float3 At, float Time, float4 Gust, float4 Gust2)
+{
+	const float2 G = NefesGust(At, Time, Gust, Gust2); const float Much = length(G); if (Much < .02) return C;
+	const float2 Go = G / Much; const float Along = dot(At.xy, Go), Aside = dot(At.xy, float2(-Go.y, Go.x));
+	const float Stroke = smoothstep(.46, .60, NefesNoise(float2(Along / 210 - Time * 2.6, Aside / 34)) * .7 + NefesNoise(float2(Along / 70 - Time * 4.5, Aside / 13)) * .3);
+	return lerp(C, C * 1.35 + dot(C, float3(.4, .5, .1)) * float3(.34, .36, .22), saturate(Much * 1.3) * Stroke * NefesGreen(C));
+}
+/** Leaves and stems in the wind. High: cm over the foot. */
+float3 NefesSway(float3 At, float High, float Time, float4 Air, float4 Blow = 0, float4 Blow2 = 0)
+{
+	const float K = pow(saturate(High / 700), 1.5), Gust = .6 + .4 * sin(Time * .31 + At.y * .0011);
+	return float3(sin(Time * 1.15 + At.x * .004 + At.y * .003) * .6 + .5, sin(Time * .93 + At.x * .003 - At.y * .005) + .5, 0) * K * Gust * (3 + 26 * Air.x) + float3(NefesGust(At, Time, Blow, Blow2) * saturate(High / 240) * 34, 0);
+}
+/** What stands between the eye and what it looks at sinks into the ground. Foot: where it grows; Clear: eye x, y and the way it looks; Far in cm. */
+float NefesAside(float3 Foot, float4 Clear, float Far)
+{
+	const float2 D = Foot.xy - Clear.xy;
+	const float Along = dot(D, Clear.zw), Beside = abs(dot(D, float2(-Clear.w, Clear.z)));
+	return max(smoothstep(330, 560, Beside), max(smoothstep(Far * .72, Far * .86, Along), smoothstep(-300, -900, Along)));
+}
+float3 NefesBladeSway(float3 At, float Tip, float Time, float4 Air, float3 Eye, float4 Blow, float4 Blow2)
+{
+	const float2 Bow = NefesGust(At, Time, Blow, Blow2);
+	const float Wave = sin(Time * 1.7 + At.x * .006 + At.y * .009) + .4 * sin(Time * 3.1 + At.x * .021);
+	return float3(Wave * .5 + .3, Wave + .5, 0) * Tip * Tip * (1.5 + 8 * Air.x) + float3(Bow * 27, -length(Bow) * 9) * Tip * Tip - float3(0, 0, 1) * Tip * 34 * smoothstep(3800, 5600, length(At - Eye));
+}

@@ -1,0 +1,75 @@
+{
+"thread": "next harvest",
+"piles": {"fuel": {"name": "Wood", "late": "not in yet", "last": ["too little wood for tonight", "wood for one night"], "unit": "nights", "good": "odun"}, "food": {"name": "Food", "last": ["food ends today", "food for one day"], "unit": "days", "good": "arpa"}, "water": {"name": "Water", "last": ["water ends today", "water for one day"], "unit": "days", "good": "su"}},
+"enough": "Everything lasts until the next harvest.",
+"short": {"fuel": "The wood ends {n} nights before the harvest.", "fuel1": "The wood ends one night before the harvest.", "food": "The food ends {n} days before the harvest.", "food1": "The food ends one day before the harvest.", "water": "The water ends {n} days before the harvest.", "water1": "The water ends one day before the harvest.", "both": "Neither the wood nor the food will last."},
+"ration": {
+"name": "The bowls",
+"steps": [
+{"name": "full", "text": "Everybody eats their fill."},
+{"name": "lean", "text": "Work goes slower, and people talk about soup."},
+{"name": "thin", "text": "Weak hands within days. A cough goes deeper."} ]
+},
+"hearths": {
+"name": "Fires at night",
+"steps": [
+{"name": "every house", "text": "Each sleeps by their own fire."},
+{"name": "every second", "text": "Neighbors move in together. Coughs do too."},
+{"name": "one for all", "text": "The whole town around the Common Hearth."} ]
+},
+"why": {"fuel": "What burns the wood?", "food": "What eats the food?", "water": "Where does the water go?", "more": "and before that?", "would": "would have helped"},
+"people": {"name": "People", "text": "Who is cold, who is hungry, and who does what.", "heads": ["name", "age", "work", "calls", "fed", "warm", "strength"], "work": "At work", "rest": "Without a place", "callers": "They can call", "calling": "Calls {calling}.",
+	"does": ["Looks around for something to do.", "Carries a load.", "Builds: {place}.", "Works: {place}.", "Breaks the soil.", "Sows.", "Weeds a field.", "Brings in the harvest.", "Fells a tree.", "Splits logs.", "Is out gathering.", "Fishes.", "Draws water.", "Bakes.", "Lights a hearth.", "Watches a fire.", "Mends: {place}.", "Looks after somebody ill.", "Mourns.", "Digs a grave.", "Shovels snow.", "Puts out a fire.", "Calls.", "Eats.", "Drinks.", "Sleeps.", "Warms up by a fire.", "Talks with somebody.", "Plays.", "Leaves the town.", "Puts wood on a fire.", "Practices."],
+	"breaths": ["fire", "water", "stone", "wind"], "left": ["Has called enough until they've slept.", "Not much calling left in them today.", "Half their strength for calling is left.", "Most of their calling is left for today.", "Rested. All of their calling is ahead of them."], "none": "Draw a place or click a building, and send somebody. Nobody has work yet.", "less": "One fewer.",
+	"built": "Being built",
+	"sites": {"lacks": "Still needs {all}.", "one": "One is building.", "many": "{n} are building.", "idle": "Everything is there. It only waits for hands.", "first": "Everything is there. Put it before all else, and somebody starts."},
+	"now": "By themselves now: {all}.",
+	"own": [{"one": "one carries", "many": "{n} carry"}, {"one": "one builds", "many": "{n} build"}, {"one": "one cuts wood", "many": "{n} cut wood"}, {"one": "one gathers", "many": "{n} gather"}, {"one": "one sees to the fire", "many": "{n} see to the fires"}, {"one": "one fetches water", "many": "{n} fetch water"}, {"one": "one is with the ill", "many": "{n} are with the ill"}, {"one": "one does something else", "many": "{n} do something else"}, {"one": "one rests", "many": "{n} rest"}],
+	"groups": {"free": "Free hands", "laid": "Too ill to work", "small": "Children"},
+	"ails": [{"icon": "kalip_merhem", "one": "One is ill", "many": "{n} are ill", "tip": "ill"}, {"icon": "si_kis", "one": "One is cold", "many": "{n} are cold", "tip": "cold"}, {"icon": "ihtiyac_sofra", "one": "One is hungry", "many": "{n} are hungry", "tip": "hungry"}, {"icon": "si_su", "one": "One is thirsty", "many": "{n} are thirsty", "tip": "thirsty"}],
+	"send": "Click a pale figure to send somebody.", "soon1": "One of them sets out once you close this page.", "soon": "{n} of them set out once you close this page.", "short": "{n} are asked for, but only {m} are free.", "free": "free hands", "cold1": "One of them is cold.", "hungry1": "One of them is hungry.", "cold": "{n} of them are cold.", "hungry": "{n} of them are hungry.", "allcold": "All of them are cold.", "allhungry": "All of them are hungry.", "well": "All of them warm and fed.", "ages": ["the new one", "child", "young", "grown", "old"]},
+"made_up": {
+"fuel": [
+{"text": "Twelve houses with a fire in each", "much": 13.5, "cause": "hearths_many"},
+{"text": "A third of it is wet: it smokes and gives half", "much": 4, "cause": "wood_wet>wood_open"},
+{"text": "The big oven, twice a day", "much": 3.2},
+{"text": "The watch fire", "much": 1.4} ],
+"food": [
+{"text": "Twenty-four mouths, full bowls", "much": 19, "cause": "bowls_full"},
+{"text": "What went bad", "much": 2.2, "cause": "spoiled>stored_badly"},
+{"text": "Two in bed, who eat and can't work", "much": 1.6, "cause": "cough>smoky>wood_wet>cut_late>hands_few"} ]
+},
+"name": "The Tally",
+"bar": "{n} weak",
+"end": {"would": "Would have helped:", "same": "The same valley once more", "other": "Another valley", "look": "Look around", "place": "In this valley's place", "over": "The new town is saved over this one."},
+"hands": {"name": "Hands", "none": "Nobody works here yet.", "ask": "How many shall?", "free": ["nobody is free", "one is free", "{n} are free"], "shall": "{n} shall work here.", "nobody": "Nobody shall work here.", "when": ["when there's time", "today", "before all else"]},
+"fire": {
+	"states": ["The fire is out.", "Only embers are left.", "It burns low.", "It burns well.", "It roars."], "idle": "The fire is out. Nobody needs it now.",
+	"none": "No wood lies here.", "wood1": "One load of wood lies here.", "wood": "{n} loads of wood lie here.", "lasts": ["Too little for one night.", "Enough for one night.", "Enough for {n} nights."], "town": ["The whole town has enough for one night.", "The whole town has enough for {n} nights."],
+	"by": "Who sees to the wood", "nobody": "Nobody right now. Free hands bring some when it runs low."},
+"cold": {"fire": "To the fire", "freezes": "Is freezing.", "cold": "Is cold.", "none": "Has no home to warm up in.", "out": "The fire at home is out.", "long": "Has been out in the cold for too long."},
+"bowls": {"thin": "On thin bowls for {n}.", "ate": ["Last ate today.", "Last ate yesterday."], "ago": "Hasn't eaten for {n} days.", "never": "Hasn't eaten since the boat."},
+"beds": {"one": "One family has no home.", "many": "{n} families have no home.", "free1": "One bed is free.", "free": "{n} beds are free.", "apart": "{n} beds are free, but too few in any one house.", "full": "No bed is free."},
+"nobody": "Nobody has counted yet.",
+"goal": "The next harvest is {n} days away.",
+"trust": {"name": "Trust", "short": "Trust in you:", "words": ["kept", "steady", "worn", "broken"], "text": "Whether the Keeper's word still counts here.", "why": "What moves the trust?"},
+"body": [["fed", "Food", "sofra"], ["watered", "Drink", "icecek"], ["warm", "Warmth", "sicaklik"], ["rested", "Sleep", "yuva"]],
+"decide": "Give the word",
+"leads": {
+"wood_open": ["sayim", "Decide about the fires"],
+"stored_badly": ["insa", "Build a storehouse"],
+"houses_few": ["insa", "Build a house"],
+"no_iron": ["insa", "Hang up an iron"],
+"one_cistern": ["insa", "Build a cistern"],
+"water_far": ["insa", "Build a cistern"],
+"tools_worn": ["insa", "Build a smithy"],
+"sown_little": ["insa:yard=field", "Draw a field"],
+"slope_bare": ["insa:yard=wood", "Draw a wood"],
+"no_stone": ["insa:yard=dig", "Draw a pit"],
+"hearths_many": ["sayim", "Decide about the fires"],
+"one_hearth": ["sayim", "Decide about the fires"],
+"every_second": ["sayim", "Decide about the fires"],
+"bowls_full": ["sayim", "Decide about the bowls"],
+"bowls_thin": ["sayim", "Decide about the bowls"]
+}
+}

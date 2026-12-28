@@ -1,0 +1,6 @@
+refs: raw/target-vale.png
+One single painting of ONE ANIMAL on a plain, even, light grey background (#c8c8c8), nothing else in the picture, no ground plane, no shadow on the ground, no people, no text, no emblem.
+It will be turned into a real 3D model for the city-building game in the attached picture: same world, same palette, same painting: the look of an old hand-painted travel scroll through a mythical ancient Asia, watercolour and gouache washes, restrained natural colours, fine darker contours in the colour of the thing itself, no thick black outline. Believable, dignified proportions; NOT a toy, NOT cute, NOT glossy, NOT a photograph. A solid, closed body; ears, fins and tail have real thickness; no fur strands, no whiskers.
+Light: soft, even, frontal, very weak shadows, no rim light, no coloured light, no mist.
+The whole object is in the picture with a margin, filling 85% of it.  No ground, no soil, no plinth under it. It is:
+a white crane standing upright on two strong dark-grey legs, a little apart, seen from the side: a slender, long, softly bent neck held high, folded wings close to the body, a low hanging tail of black-grey feathers, a black throat, a small muted-red patch on the crown and a long, straight, greyish beak, closed. Noble and still. Legs and beak solid and a little thicker than in nature. NOT a toy, NO smile.

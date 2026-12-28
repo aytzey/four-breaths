@@ -1,0 +1,124 @@
+{
+"lessons": {
+"sicak_eller": {"title": "Something I stopped doing", "joy": 6, "gives": {"cam": 4, "komur": 4},
+ "letter": "I used to call fire. All four of us called something. We stopped the year the hearth went out. It seemed rude to go on.\n\nMy hands are cold and I'm tired of hiding it. Come to the hearth. I'll show you once. I won't say it's easy. It is.",
+ "show": "You hold it like soft glass. Not tight. It wants to stay.",
+ "try": "Your turn. Press V, pick {cagri} and move it over everyone at the hearth.",
+ "thanks": "After half a life it still comes when you ask. My fingers are warm. All ten. I counted."},
+"su_cek": {"title": "Would it still come?", "joy": 6, "gives": {"su": 10, "balik": 4},
+ "letter": "Did you know that I used to call water? Did you know all four of us called something, until the year the hearth went out? Which of us is supposed to start again?\n\nDumae's pot is empty, the pond is over there, and my bucket has a hole in it. Would you come to the hearth while I ask the water something?",
+ "show": "See how it runs along behind me? Did I pull? Would you come if somebody pulled?",
+ "try": "Your turn. Press V, pick {cagri}, begin at the pond and lead it to the hearth.",
+ "thanks": "All the way across the meadow, and it didn't lose a drop. What do I do with the bucket now?"},
+"tas_kaldir": {"title": "A stone in the wrong place", "joy": 3, "gives": {"tas": 14, "un": 4},
+ "letter": "Sit down, eat something, then listen. I used to call stones. Not loudly. You ask them the way you'd ask somebody to move up on a bench.\n\nCome to the hearth and I'll show you. Give it a minute. Getting up isn't easy when you've been sitting that long. I mean the stone.",
+ "show": "Look at it go, one edge after the other, like a cupboard on moving day.",
+ "try": "Your turn. Press V, pick {cagri}, press on a boulder and lead it somewhere better.",
+ "thanks": "It sat down, and it looks comfortable there. I've put a plate next to it. You never know."},
+"taze_esinti": {"title": "I've remembered something", "joy": 3, "gives": {"tuy": 3, "kagit": 4},
+ "letter": "I've remembered something. I used to call the wind. Then the hearth went out and I put it down somewhere, and you know how I am with things I put down.\n\nIt's back. It comes past the hearth at a quarter past. Come over and I'll introduce you.",
+ "show": "There it goes. You can't see it, only what it's carrying. That was my hat.",
+ "try": "Your turn. Press V, pick {cagri} and draw which way the wind should go.",
+ "thanks": "It went exactly where you said. It never does that for me. I think it was being polite."},
+
+"tutustur": {"title": "One line, one evening", "joy": 3, "gives": {"kandil": 2, "komur": 8},
+ "letter": "The lamps in this town get lit one by one. I've watched. It takes too long and nobody keeps to the order.\n\nThere's a better way. One spark, one line, and every wick it passes. Come to the hearth. Stand on my left. My right is for the spark.",
+ "show": "One line. No loops. Loops are for people who want to be looked at.",
+ "try": "Your turn. Press V, pick {cagri} and draw a line past lamps, hearths or kilns.",
+ "thanks": "All of them, and in order. I walked down the street afterwards. For the air."},
+"durgun_su": {"title": "Can water hold its breath?", "joy": 3, "gives": {"buz": 4, "tuz": 4},
+ "letter": "Have you ever asked water to wait? Not to stop, only to wait until noon?\n\nWhen I was young I walked home across the bay like that. Shall I show you at the hearth, or would you rather swim?",
+ "show": "Do you see it thinking? Isn't that the moment before anybody says yes?",
+ "try": "Your turn. Press V, pick {cagri} and draw a path across the water.",
+ "thanks": "I went over and came back, and my socks are dry. Do you know what that means to a man who owns two?"},
+"yerlestir": {"title": "The ground is fidgeting", "joy": 3, "gives": {"pirinc": 6, "tas": 8},
+ "letter": "My table wobbles. I've sawed at the legs three times, and now it's a tray. It isn't the table. The ground never sat down properly.\n\nCome to the hearth and I'll show you how to help it. After lunch. You don't settle anything on an empty stomach.",
+ "show": "You pat it, like dough, and then you leave it alone. The leaving alone is the hard part.",
+ "try": "Your turn. Press V, pick {cagri}, begin where the ground is as high as you like it, and draw.",
+ "thanks": "I set down a bowl of soup, filled to the rim, and we all watched it. It didn't move. Good soup, too."},
+"tohum_tasi": {"title": "Passengers", "joy": 3, "gives": {"tutsu": 4, "meyve": 8},
+ "letter": "The wind never travels empty. I used to ask it what it had on board. Mostly seeds. Once a sock.\n\nThey'd like to get off somewhere, only nobody tells them where. Come to the hearth at ten to three. If you don't see me, I'm there.",
+ "show": "All aboard. You don't need tickets. They can't hear me, can they? They're seeds.",
+ "try": "Your turn. Press V, pick {cagri}, begin at a tree or some flowers and end where one is missing.",
+ "thanks": "Something's growing there now. In ten years I'll sit under it and wonder whose idea it was."},
+
+"kor_yagmuru": {"title": "Not useful", "hour": 17, "joy": 4, "gives": {"kehribar": 1, "cam": 6},
+ "letter": "There's one I haven't told you about, because it isn't useful. It warms nothing, lights nothing and keeps people up.\n\nI did it once, for somebody's birthday. Since then they've all said it was theirs. Come to the hearth now, while it's getting dark.",
+ "show": "It doesn't burn. It doesn't do anything at all. That took me ten years to get right.",
+ "try": "Your turn. Press V, pick {cagri} and press over the houses at dusk.",
+ "thanks": "The whole street stood there with their mouths open. Good. That's what it's for."},
+"kucuk_pinar": {"title": "What's under your feet?", "joy": 4, "gives": {"inci": 1, "yosun": 4},
+ "letter": "Who says there's no water, only because nobody can see it? Has anyone tried knocking?\n\nI've known since I was a boy where it sleeps. Should I have told somebody? Will you come to the hearth, and bring good ears?",
+ "show": "Did you hear that? And did you notice that I asked first?",
+ "try": "Your turn. Press V, pick {cagri} and press on open ground where water is missing.",
+ "thanks": "It came up, had a look at the sky and stayed. Wouldn't you?"},
+"adim_tasi": {"title": "The road knows the way", "joy": 4, "gives": {"tas": 12, "yesim": 1},
+ "letter": "You've been carrying slabs to build a path? On your back? And who fed you first?\n\nThe road's down there already. You only call it up, like children for dinner. They come up dirty and in the wrong order, but they come. I'll be at the hearth.",
+ "show": "Up you come, one after the other. No shoving. There's room for everybody.",
+ "try": "Your turn. Press V, pick {cagri} and draw where the road should come up.",
+ "thanks": "I've walked it twice with a full tray, and not one spoon rattled. That's a road."},
+"uzak_islik": {"title": "Somebody's missing", "joy": 4, "gives": {"mavi_gelincik": 4, "bal": 2},
+ "letter": "Somebody's missing and I don't know who. That's what the whistle is for. It doesn't need names.\n\nIt goes out over the water, and whoever turns around was meant. Come to the hearth. I've still got the tune. It's the only thing I never put down.",
+ "show": "Wait for it. They're turning around. You can't see that from here, but I can hear the shoes.",
+ "try": "Your turn. Press V, pick {cagri} and press on the shore or a cliff.",
+ "thanks": "Somebody's coming. I've put the kettle on. All three kettles. I didn't know how many."}
+},
+
+"now": {
+"wait": "{ad} is waiting for you at the hearth, and pretending not to.",
+"tea": "Four breaths around one kettle, and everyone is looking at you. You have the ladle.",
+"go": "To the hearth",
+"ready": "It's ready!"
+},
+"night": {
+"name": "The kettle",
+"early": ["Not yet. Dumae lifted the lid and shook her head.", "Nearly. Orukan says it's nearly always nearly.", "Not yet. Pemso says it was ready when he was young."],
+"ready": "“It's ready,” you said, and that was it for half a lifetime of silence. The first cup went to you. It was much too hot, and you said it was perfect.",
+"itself": "Nobody said it was ready, so in the end the kettle did. It whistled. You got the first cup anyway."
+},
+
+"words": {
+"caller": {"kor": "calls fire", "akar": "calls water", "kaya": "calls stone", "esin": "calls wind"},
+"need": "{cagri} by their door",
+"no": "Call {cagri} by their door. You'll find it with V."
+},
+
+"meets": {
+"buhar": {"riddle": "One is always hot, one is always wet. When they meet, you lose sight of both.", "text": "Fire and water have met here, and a warm cloud has sat down on the spot."},
+"kortasi": {"riddle": "Let the warm one sit on the heavy one for a while. The heavy one won't forget it.", "text": "Fire and stone have met here. Put your ear to the ground and it hums."},
+"kivilcim": {"riddle": "One of them brings the spark, the other takes it for a walk. Don't blink.", "text": "Fire and wind have met here. There's something in the air, and everyone suddenly has an idea. Some of them are good."},
+"bereket": {"riddle": "One is thirsty and never says so. The other only has to come by.", "text": "Water and stone have met here, and everything is growing. One of the fence posts has leaves."},
+"sis": {"riddle": "Lay the wet one down and let the light one lift a corner. You'll see it best when you see nothing.", "text": "Water and wind have met here, and a mist has lain down. People talk more softly in it."},
+"yanki": {"riddle": "The oldest one has a hollow in it. Somebody ought to blow across.", "text": "Stone and wind have met here, and the place answers when it's spoken to. People have started saying nice things to it."},
+"dort": {"riddle": "Bring three of them together after dark. The fourth won't be able to stay away.", "text": "All four breaths have met here in the dark. You only brought three. Somebody from the next street came running with the fourth."}
+},
+
+"old": {
+"kor": {"name": "The Kiln Hen", "shadow": "One hill in the southeast is warmer than the others. Snow won't stay on it.",
+ "text": "The hill by the Steam Vent stood up, turned around twice and sat down again. It's a hen. It has always been a hen. We've been drying our laundry on her."},
+"akar": {"name": "The Long Heron", "shadow": "There are two pillars of ice in the bay. Some mornings there's one.",
+ "text": "One of the ice pillars in the bay has taken a step, and the water rang all the way to the shore. They're legs. There's a heron on top of them, and she isn't expecting to take the next one before summer."},
+"kaya": {"name": "The Terrace Ox", "shadow": "The canyon breathes. Everyone who says so has just had lunch.",
+ "text": "The mossy steps in the canyon rose by a hand and sank again. There's an ox underneath. He opened one eye, saw it was only us, and closed it. We've never been so flattered."},
+"esin": {"name": "The Sky Ray", "shadow": "Now and then one cloud goes against the wind.",
+ "text": "Something as large as a cloud came down to look at the gate, and then at us. It had the whole sky to be in, and it came back for a second look. Pemso waved with both arms."}
+},
+
+"note": {
+"title": "A note in a jar", "back": "On the back: “{ipucu}”", "gift": "You tried it at once, and it worked. That was {cagri}.",
+"texts": [
+"The fire isn't mine. I only look after it until somebody takes over. That's what I tell people who thank me.",
+"Orukan says I hold the tongs wrong. She showed me how it's done. Now I hold them wrong, but with confidence.",
+"The water comes if you turn your back on it and walk. It's like that with cats, too.",
+"I asked a boulder to move today. The asking took all morning. The moving took as long as it takes to read this.",
+"If you ever lose the wind, look at the laundry.",
+"Four people wanted to know today whose breath is the strongest. I said: whoever stops for lunch.",
+"Two breaths in one spot get curious about each other. Stand back and let them talk.",
+"There was bread on my step again this morning. Dumae thinks I don't know who it is. The whole street smells of it.",
+"If you find this one, there's a spare key under the third stone. If you find out what it opens, tell me.",
+"Nuvali asked me if water remembers. I said yes. I have no idea. I wanted to see his face.",
+"All four of them at one fire, that's what I'd like to see. They're good company. Somebody should tell them.",
+"One evening without a fire won't hurt anybody. I'll explain it to them tomorrow."
+]
+}
+}

@@ -1,0 +1,18 @@
+refs: raw/ui_mal1.png
+A sheet of 13 separate small pictures for the interface of a calm city-building and crafting game, in a strict grid of 4 columns and 4 rows, 1024x1024 square. names: 4 128 (the words in square brackets are names for you: write NO letters, numbers or labels anywhere in the picture).
+The ground of the whole sheet is one single, perfectly flat, pure magenta (#FF00FF), without paper texture, without gradient, without shadows, frames, lines or cells. Every picture stands alone in the middle of its own cell and fills about 70% of it, with wide empty magenta gaps on all sides; nothing touches or crosses into a neighbour's cell. No magenta, pink or violet light on the things themselves.
+One hand for all: thick gouache painting, warm, a little textured, few big shapes, clear light from the upper left, soft painted edge, a slightly darker rim in the object's own colour that keeps it readable on cream paper as well as on dark wood; strong silhouette, one clear thing for each cell, readable when it is only 40 pixels wide. Not a photograph, not 3D plastic, no black outline, no cast shadow, no sparkles. An original design, not from any known film, series or game.
+The last 3 cells of the last row stay empty magenta. Paint in exactly the same hand, paint, light and size of things as the attached sheet. The cells, row by row from the left:
+[mal_yanki_teli] a coil of thick bright copper-gold wire with one end trembling
+[mal_dizi_tutsu] a bundle of thin brown incense sticks tied with a turquoise ribbon
+[mal_dag_sabahi] a cone of light-grey incense on a small dish with an orange crocus and a blue blossom
+[mal_bayram_tutsusu] a coil of dark-brown spiral incense hanging from a hook, glowing at its end
+[mal_gokyuzu_serbeti] a round glass of sky-blue sherbet with ice cubes and a blue blossom on top
+[mal_kopuklu_bal] an open honey jar with golden foam bubbling over the rim
+[mal_bulut_helvasi] a round ball of white, fluffy spun sugar threads on a small plate
+[mal_eksi_ekmek] a dark-crusted round sourdough loaf with a leaf cut into the crust
+[mal_yayla_yufkasi] a stack of thin round flatbreads with brown spots, the upper one folded
+[mal_isli_bambu] three pieces of dark-brown smoked bamboo cane tied together
+[mal_kaval_kamisi] one long brown cane with finger holes, not yet decorated, wood shavings beside it
+[mal_bambu_orgu] a square piece of woven bamboo strips, light yellow and green
+[mal_dort_nefes_ozu] a small round golden glass flask with four swirling colours inside, red, blue, green and golden-white, a glowing cork

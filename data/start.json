@@ -1,0 +1,17 @@
+{
+"who": {
+"kor": { "ready": true, "sentence": "Whatever lives, burns. Master it, or it eats you.", "much": "fire, black stone, sand for glass", "little": "soil, water, wood", "winter": "Hard and fair. The wood pile tells you in time." },
+"kaya": { "ready": false, "sentence": "What lasts is what was done properly.", "much": "soil, clay, stone", "little": "fuel, and air that moves", "winter": "Mild indoors, until the air is used up." },
+"akar": { "ready": false, "sentence": "Nothing stands still, and nobody is alone.", "much": "water, fish, salt, ice", "little": "wood, metal, soil", "winter": "One evening of plenty, then days of none." },
+"esin": { "ready": false, "sentence": "Hold on to nothing, and everything comes by.", "much": "wind, view, distance", "little": "soil, water, room to store", "winter": "The hardest. Somebody is always still out there." }
+},
+"later": "Still on the way here.",
+"lands": { "kor": "Ember Terraces", "kaya": "Stone Canyon", "akar": "Tide Bay", "esin": "Wind Cliffs", "ortak": "the Meadow" },
+"hard": [
+{ "name": "Gentle", "text": "Nobody dies of hunger or cold. People fall ill, work less, and leave." },
+{ "name": "Honest", "text": "Winter is winter. Whoever counts gets through." },
+{ "name": "Harsh", "text": "Drier summers, earlier frosts, and a winter that means it." }
+],
+"front": [ "Fog", "Crow", "Ash", "Moss", "Lantern", "Kettle", "Barley", "Owl", "Copper", "Rain", "Goose", "Thistle", "Plum", "Hollow", "Button", "Ginger", "Otter", "Candle", "Heron", "Pebble", "Smoke", "Fern", "Badger", "Honey", "Winter", "Sparrow", "Clover", "Iron", "Moth", "Salt", "Beetle", "Willow", "Drum", "Ember", "Marrow", "Spoon", "Frost", "Juniper", "Cricket", "Bramble" ],
+"back": [ "bell", "ford", "hollow", "steps", "pot", "water", "stone", "field", "corner", "bridge", "roof", "wood", "heel", "gate", "song", "nest", "ladder", "cup", "end", "lamp", "tooth", "basket", "path", "well", "elbow", "sleeve", "pocket", "loaf", "whistle", "chair" ]
+}

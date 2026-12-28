@@ -1,0 +1,32 @@
+#pragma once
+// Shared by the materials that engine/Tools/import.py makes.
+float NefesGrain(float2 p) { p = frac(p * float2(.1031, .1030)); p += dot(p, p.yx + 33.33); return frac((p.x + p.y) * p.x * 43.7); }
+float NefesNoise(float2 p)
+{
+	float2 i = floor(p), f = frac(p); f = f * f * (3 - 2 * f);
+	return lerp(lerp(NefesGrain(i), NefesGrain(i + float2(1, 0)), f.x), lerp(NefesGrain(i + float2(0, 1)), NefesGrain(i + 1), f.x), f.y);
+}
+
+// ---- How everything is painted (docs/MIMARI.md): the valley (Valley.ush) and what stands and moves on it (NefesLife.ush) use the same brush.
+/** For the normal of a material: bends it so that the sun falls on things in two soft steps, half light and light. Shadows of others stay as they are. */
+float3 NefesSteps(float3 N)
+{
+	const float3 L = View.DirectionalLightDirection;
+	const float C = dot(N, L), S = .46 * smoothstep(-.02, .12, C) + .48 * smoothstep(.40, .56, C);
+	const float3 Aside = N - L * C;
+	return normalize(L * S + Aside * (sqrt(1 - S * S) / max(length(Aside), .001)));
+}
+/** Pigment on rough paper: wide washes, a little warmer here and cooler there, and fine grain. At: cm on the thing. */
+float3 NefesWash(float3 C, float3 At)
+{
+	const float Wide = NefesNoise(At.xy / 150 + At.z / 110), Grain = NefesNoise(At.xy / 7 + At.zz / float2(5, -6));
+	return C * lerp(float3(.93, .97, 1.03), float3(1.05, 1.02, .96), Wide) * (.955 + .09 * Grain);
+}
+/** Where round things turn away from the eye their own colour gets deeper, like a line drawn with it. Flat walls have none; their line comes from the material Line. */
+float3 NefesLine(float3 C, float3 N, float3 V)
+{
+	return lerp(C, C * (.34 + .3 * C), smoothstep(.40, .12, abs(dot(N, V))) * saturate(length(fwidth(N)) * 5));
+}
+#include "/Nefes/NefesLife.ush"
+#include "/Nefes/Valley.ush"
+#include "/Nefes/Calling.ush"

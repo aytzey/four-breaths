@@ -1,0 +1,21 @@
+refs: raw/target-vale.png
+A sheet of 16 separate small pictures for the interface of a calm city-building and crafting game, in a strict grid of 4 columns and 4 rows, 1024x1024 square. names: 4 128 (the words in square brackets are names for you: write NO letters, numbers or labels anywhere in the picture).
+The ground of the whole sheet is one single, perfectly flat, pure magenta (#FF00FF), without paper texture, without gradient, without shadows, frames, lines or cells. Every picture stands alone in the middle of its own cell and fills about 70% of it, with wide empty magenta gaps on all sides; nothing touches or crosses into a neighbour's cell. No magenta, pink or violet light on the things themselves.
+One hand for all: thick gouache painting, warm, a little textured, few big shapes, clear light from the upper left, soft painted edge, a slightly darker rim in the object's own colour that keeps it readable on cream paper as well as on dark wood; strong silhouette, one clear thing for each cell, readable when it is only 40 pixels wide. Not a photograph, not 3D plastic, no black outline, no cast shadow, no sparkles. An original design, not from any known film, series or game.
+The mood and the colours belong to the world in the attached picture. The cells, row by row from the left:
+[mal_odun] three short logs of firewood stacked, brown bark, light cut ends with rings
+[mal_tas] two rough grey field stones, one on the other
+[mal_kum] a heap of black volcanic sand with a small wooden scoop stuck in it
+[mal_kil] a soft wet lump of red-brown clay with the marks of a thumb
+[mal_su] a clay bowl brimful of clear turquoise spring water with one big drop above it
+[mal_recine] a thick golden drop of pine resin running down a piece of bark
+[mal_ot] a bundle of wild green herbs tied in the middle with straw
+[mal_meyve] a cluster of round dark-red forest berries with two green leaves
+[mal_komur] three black lumps of charcoal, one with a glowing orange crack
+[mal_bakir] a shining orange-red copper ingot lying on a lump of copper ore with green patina
+[mal_demir] a dark grey iron ingot, rough, with rust-brown corners
+[mal_celik] two crossed bright blue-silver steel bars, smooth and shining
+[mal_cam] a small round-bellied bottle of clear pale-green glass, empty
+[mal_lak] an open round wooden pot full of shining deep-red lacquer, a broad brush on top
+[mal_cay] a small open black tea tin with dark brown roasted curled tea leaves heaped up
+[mal_biber] two curved glowing-red chilli peppers with green stalks

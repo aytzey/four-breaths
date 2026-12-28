@@ -1,0 +1,13 @@
+{
+"yuva": {"name": "Home"},
+"sofra": {"name": "Food", "hours": [8, 13, 19], "goods": {
+ "meyve": [0.4, 0.34], "arpa": [0.25, 0.34], "un": [0.3, 0.34], "pirinc": [0.55, 0.34], "balik": [0.6, 0.34], "hurma": [0.6, 0.34], "biber": [0.5, 0.34], "bal": [0.75, 0.2], "corek": [0.95, 0.34]}},
+"icecek": {"name": "Drink", "hours": [9, 16], "goods": {
+ "su": [0.35, 0.3], "ot": [0.3, 0.2], "cay_yapragi": [0.45, 0.2], "cay": [0.95, 0.3], "surup": [0.8, 0.2]}},
+"sicaklik": {"name": "Warmth", "hours": [18], "goods": {
+ "odun": [0.3, 0.3], "komur": [0.5, 0.25], "yun": [0.55, 0.15], "kumas": [0.8, 0.1], "kandil": [0.95, 0.2]}},
+"huzur": {"name": "Peace", "hours": [17], "goods": {
+ "kamelya": [0.55, 0.2], "mavi_gelincik": [0.55, 0.2], "tutsu": [0.7, 0.2], "firildak": [0.8, 0.15], "sandal": [1, 0.03]}},
+"ustalik": {"name": "Craft", "hours": [15], "goods": {
+ "tuy": [0.45, 0.1], "toprak_boya": [0.5, 0.1], "civit": [0.5, 0.1], "kagit": [0.8, 0.15]}}
+}

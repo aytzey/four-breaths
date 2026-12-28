@@ -1,0 +1,25 @@
+{
+"by": ["Answer by {h}.", "Answer by {h} tomorrow."],
+"requests": {
+  "kor_karar": {"yes": "Count it aloud", "no": "Not this year", "silent": "If you say nothing, they count anyway."},
+  "kor_senlik": {"yes": "Bring the fires", "no": "Not this year", "silent": "If you say nothing, they come anyway."},
+  "quarrel": {"yes": "Read out the rules", "no": "Stay out of it", "silent": "If you say nothing, they go on arguing."},
+  "rite": {"yes": "Go ahead", "no": "Not this time", "silent": "If you say nothing, it goes ahead."}
+},
+"bell": {
+  "near": "Fire near the {b}!", "far": "The grass is on fire!",
+  "text": "It jumps from roof to roof, and faster in the wind.",
+  "ring": "Everybody to the fire", "ringing": "The alarm is out. Everybody who hears it drops what they're doing.",
+  "over": "The fire is out. They're still running about with buckets.", "enough": "Enough",
+  "see": "Click the slip to see where it burns."
+},
+"hearth": {
+  "coming": "The hearth is cold. The next one who is up will light it.",
+  "cold": "The hearth is cold.",
+  "night": "The hearth is cold. At night nobody lights it unless you ask. Once they're on their way to bed, not even then: it waits until morning.",
+  "nothing": "The hearth is cold, and there's nothing left to burn. Wood first.",
+  "light": "Light it now",
+  "coal": "Half a load of wood, and a coal carried over from the {b}.",
+  "struck": "Half a load of wood and an hour and a half of patience. No coal is left anywhere, so somebody has to strike the fire."
+}
+}

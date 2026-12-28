@@ -1,0 +1,9 @@
+{
+"icons": { "tree": "mal_tomruk", "stump": "mal_tomruk", "plants": "mal_ot", "boulder": "mal_tas", "water": "mal_su", "soil": "mal_arpa", "rock": "mal_tas" },
+"draw": { "field": "Draw a field here", "wood": "Cut trees here", "gather": "Gather here", "fish": "Fish here", "dig": "Dig here" },
+"names": {
+"doga_ladin": "Spruce", "doga_karacam": "Black Pine", "doga_kamelya": "Camellia", "doga_ardic": "Juniper", "doga_mese": "Oak", "doga_hus": "Birch", "doga_hurma": "Persimmon Tree", "doga_ginkgo": "Ginkgo",
+"doga_cali": "Bush", "doga_egrelti": "Fern", "doga_ot": "Tall Grass", "doga_yaylaotu": "Highland Grass", "doga_bambu": "Bamboo", "doga_cicek": "Wildflowers", "doga_gelincik": "Poppies", "doga_sazlik": "Reeds",
+"doga_buz1": "Drift Ice", "doga_buz2": "Drift Ice", "doga_bazalt1": "Black Rock", "doga_bazalt2": "Black Rock", "doga_karkaya": "Boulder", "doga_kaya1": "Boulder", "doga_kaya2": "Boulder", "doga_asi1": "Red Rock", "doga_asi2": "Red Rock", "doga_solgun1": "Pale Rock", "doga_solgun2": "Pale Rock"
+}
+}

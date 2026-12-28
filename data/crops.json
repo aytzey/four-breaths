@@ -1,0 +1,5 @@
+[
+{"id": "arpa", "name": "Barley", "note": "Feeds everybody and tires the soil.", "good": "arpa", "seed": "arpa", "days": 9, "yield": 8.5, "takes": 0.12, "damp": 0.45, "hardy": 0.55, "sowFrom": 0, "sowTo": 5},
+{"id": "fasulye", "name": "Black Beans", "note": "Less in the bowl, more in the ground for the next one.", "good": "fasulye", "seed": "fasulye", "days": 8, "yield": 6, "takes": -0.06, "damp": 0.5, "hardy": 0.47, "sowFrom": 1, "sowTo": 6},
+{"id": "kok", "name": "Warm Roots", "note": "Only where the ground is warm, and there also in winter.", "good": "kok", "seed": "kok", "days": 6, "yield": 3, "takes": 0.05, "damp": 0.5, "hardy": 0.8, "sowFrom": 0, "sowTo": 19, "warm": true}
+]

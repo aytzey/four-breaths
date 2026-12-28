@@ -1,0 +1,19 @@
+refs: raw/ui_mal1.png
+A sheet of 14 separate small pictures for the interface of a calm city-building and crafting game, in a strict grid of 4 columns and 4 rows, 1024x1024 square. names: 4 128 (the words in square brackets are names for you: write NO letters, numbers or labels anywhere in the picture).
+The ground of the whole sheet is one single, perfectly flat, pure magenta (#FF00FF), without paper texture, without gradient, without shadows, frames, lines or cells. Every picture stands alone in the middle of its own cell and fills about 70% of it, with wide empty magenta gaps on all sides; nothing touches or crosses into a neighbour's cell. No magenta, pink or violet light on the things themselves.
+One hand for all: thick gouache painting, warm, a little textured, few big shapes, clear light from the upper left, soft painted edge, a slightly darker rim in the object's own colour that keeps it readable on cream paper as well as on dark wood; strong silhouette, one clear thing for each cell, readable when it is only 40 pixels wide. Not a photograph, not 3D plastic, no black outline, no cast shadow, no sparkles. An original design, not from any known film, series or game.
+The last two cells of the last row stay empty magenta. The words before the colon only explain. Paint in exactly the same hand, paint, light and size of things as the attached sheet. The cells, row by row from the left:
+[kalip_kayik_maketi] a small wooden model sailing boat with a cream sail on a stand
+[kalip_tas_oyunu] a small square wooden game board with round black and white stones on it
+[kalip_maske] a festive wooden mask: a smiling round bird face with big eye holes, coral, cream and turquoise feathers around it
+[kalip_karo] one square glazed floor tile with a green and cream star-shaped leaf pattern, one corner lying on a second tile
+[kalip_yelken] a wooden mast with one big full-bellied cream sail with an indigo stripe
+[kalip_merhem] a small open porcelain pot of pale-green ointment with a wooden spatula and a healing leaf
+[kalip_sifa_tasi] three smooth dark flat hot-spring stones stacked, wet and shining, a thin warm orange line glowing in the lowest one
+[kalip_kor_yuregi] a monument piece: a heart-shaped dark basalt stone in a copper setting with bright orange embers glowing in its cracks
+[kalip_gelgit_incisi] a monument piece: one huge pearl with sea-blue shimmer lying in a silver setting shaped like two curling shells
+[kalip_kok_tasi] a monument piece: a round moss-green jade stone held by thick golden-brown roots
+[kalip_yel_dili] a monument piece: the long feather-shaped clapper of a bell in gold and turquoise, hanging from a small bronze arch
+[kalip_dort_nefes_canagi] a monument piece: a wide shining bowl made of four joined pieces, vermilion lacquer, blue glass, green jade and golden bronze, joined with golden seams, a soft golden light inside
+[birlik_buhar] steam: a round wooden bath tub of turquoise water with one big thick swirl of steam, the steam a solid cream-white shape with light-blue shading, not see-through
+[ihtiyac_icecek] drink: a round clay teacup full of green tea, two tea leaves beside it, no steam

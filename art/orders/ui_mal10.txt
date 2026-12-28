@@ -1,0 +1,21 @@
+refs: raw/ui_mal1.png
+A sheet of 16 separate small pictures for the interface of a calm city-building and crafting game, in a strict grid of 4 columns and 4 rows, 1024x1024 square. names: 4 128 (the words in square brackets are names for you: write NO letters, numbers or labels anywhere in the picture).
+The ground of the whole sheet is one single, perfectly flat, pure magenta (#FF00FF), without paper texture, without gradient, without shadows, frames, lines or cells. Every picture stands alone in the middle of its own cell and fills about 70% of it, with wide empty magenta gaps on all sides; nothing touches or crosses into a neighbour's cell. No magenta, pink or violet light on the things themselves.
+One hand for all: thick gouache painting, warm, a little textured, few big shapes, clear light from the upper left, soft painted edge, a slightly darker rim in the object's own colour that keeps it readable on cream paper as well as on dark wood; strong silhouette, one clear thing for each cell, readable when it is only 40 pixels wide. Not a photograph, not 3D plastic, no black outline, no cast shadow, no sparkles. An original design, not from any known film, series or game.
+Paint in exactly the same hand, paint, light and size of things as the attached sheet. The cells, row by row from the left:
+[mal_yesim_siri] a slender vase with a soft jade-green glossy glaze
+[mal_catirti_siri] a pale grey-green bowl covered with a fine net of dark crackle lines
+[mal_catlak_comlek] a red-brown clay jar with a big crack, warm light coming out of the crack
+[mal_altin_dikis] a red-brown bowl that was broken and mended with bright golden seams
+[mal_kerpic] two mud bricks with straw in them, one on the other
+[mal_kale_topragi] a thick block of rammed earth in ochre and terracotta layers
+[mal_kirk_parca] a round table top mosaic of many broken coloured pieces of clay, glass and shell
+[mal_soyleyen_tas] a hanging, flat, angular grey-green chime stone on a cord with a small wooden hammer
+[mal_sut_yesimi] a smooth oval pendant of milky light-green jade with a little leaf inside
+[mal_yildiz_kesimi] a big cut pale violet-blue crystal with many star-like facets, sparkling
+[mal_sarki_kristali] a slender pale-blue crystal bowl with a bright rim, a wet round highlight running along the edge
+[mal_yesil_kivrim] a small heap of tightly curled bright-green tea leaves
+[mal_kizil_cay] a small heap of long red-brown twisted tea leaves in an open leaf
+[mal_tas_cayi] a round flat pressed cake of dark tea with one piece broken off
+[mal_kirk_yil_cayi] an old dark tea cake wrapped in yellowed paper with a cord, half open
+[mal_cicek_uykusu] pale-green tea leaves in a white bowl with a crimson blossom and a blue blossom lying on them

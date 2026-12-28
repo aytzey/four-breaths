@@ -1,0 +1,10 @@
+refs: raw/ui_mal1.png
+A sheet of 5 separate small pictures for the interface of a calm city-building and crafting game, in a strict grid of 3 columns and 2 rows, 1536x1024 landscape. names: 3 256 (the words in square brackets are names for you: write NO letters, numbers or labels anywhere in the picture).
+The ground of the whole sheet is one single, perfectly flat, pure magenta (#FF00FF), without paper texture, without gradient, without shadows, frames, lines or cells. Every picture stands alone in the middle of its own cell and fills about 70% of it, with wide empty magenta gaps on all sides; nothing touches or crosses into a neighbour's cell. No magenta, pink or violet light on the things themselves.
+One hand for all: thick gouache painting, warm, a little textured, few big shapes, clear light from the upper left, soft painted edge, a slightly darker rim in the object's own colour that keeps it readable on cream paper as well as on dark wood; strong silhouette, one clear thing for each cell, readable when it is only 40 pixels wide. Not a photograph, not 3D plastic, no black outline, no cast shadow, no sparkles. An original design, not from any known film, series or game.
+The emblems of five peoples; the last cell of the last row stays empty magenta. Every cell holds one round, thick, slightly uneven painted wooden medallion with a broad simple copper rim, all five of the same size, filling 80% of the cell; on it, large, very simple and symmetrical, one thing. No waves, spirals, flames as signs, no arrows. Paint in exactly the same hand, paint, light and size of things as the attached sheet. The cells, row by row from the left:
+[halk_kor] a round copper-framed lantern with a warm amber light, on a deep vermilion disc
+[halk_akar] the hull of a boat seen from the front, high curled stem, pearl-white planks, on a deep indigo disc
+[halk_kaya] a round-bellied jar with a jade-green glaze running down over terracotta, on a warm ochre disc
+[halk_esin] a diamond-shaped kite in cream, saffron and coral with a short thick curled tail, on a turquoise disc
+[halk_ortak] a round stone hearth with a small calm golden fire, on a warm cream-brown disc

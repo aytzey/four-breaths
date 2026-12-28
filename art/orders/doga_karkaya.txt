@@ -1,0 +1,6 @@
+refs: raw/target-akar.png
+One single render of ONE OBJECT on a plain, even, light grey background (#c8c8c8), nothing else in the picture, no ground plane, no shadow on the ground, no text.
+This picture will be turned into a real 3D model for the city-building game in the attached picture (same world, same colours, same painted finish): high-end stylised 3D game asset with hand-painted texture detail, big clear chunky shapes, thick solid forms, a strong silhouette that reads from far above, very simple low-poly-friendly solid shapes, no thin wisps, no thin twigs, no thin stalks. NOT a photograph, NOT a flat drawing, no outline, no cel shading, no glossy plastic. An original design, not from any known film, series or game.
+Light: soft, even, frontal studio light, very weak shadows, no rim light, no coloured light.
+The whole object is in the picture with a margin, filling 85% of it. Seen from the front and 20 degrees from above. No ground, no soil, no plinth under it. It is:
+a slate-grey angular rock with large flat facets, a thick smooth cap of white snow on top and a little orange-yellow lichen on the side. A little wider than high.

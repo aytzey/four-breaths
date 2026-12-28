@@ -1,0 +1,18 @@
+[
+{"do": "new", "seed": 7, "winter": true, "landing": 0, "wait": 3},
+{"do": "photo", "on": true},
+{"do": "goods", "good": "tas", "n": 24, "x": 90.5, "y": 72.5},
+{"do": "place", "def": "ocak", "x": 84, "y": 64, "now": false},
+{"do": "place", "def": "kor_ev1", "x": 80, "y": 68, "now": false},
+{"do": "hour", "hour": 7.6},
+{"do": "camera", "x": 85, "y": 70.5, "far": 17, "pitch": 28, "wait": 3},
+{"do": "shot", "name": "a1"}, {"do": "shot", "name": "a2"}, {"do": "shot", "name": "a3"},
+{"do": "run", "days": 0.03}, {"do": "wait", "wait": 3},
+{"do": "shot", "name": "b1"}, {"do": "shot", "name": "b2"}, {"do": "shot", "name": "b3"},
+{"do": "run", "days": 0.06}, {"do": "wait", "wait": 3},
+{"do": "shot", "name": "c1"}, {"do": "shot", "name": "c2"},
+{"do": "run", "days": 0.15}, {"do": "wait", "wait": 3},
+{"do": "shot", "name": "d1"}, {"do": "shot", "name": "d2"},
+{"do": "run", "days": 0.8}, {"do": "wait", "wait": 3},
+{"do": "shot", "name": "e1"}, {"do": "shot", "name": "e2"}
+]

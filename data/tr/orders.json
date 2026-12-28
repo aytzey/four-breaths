@@ -1,0 +1,11 @@
+{
+"Answer by {h}.": "Cevap için son saat: {h}.", "Answer by {h} tomorrow.": "Cevap için son saat: yarın {h}.",
+"Count it aloud": "Herkese duyur", "Not this year": "Bu yıl olmaz", "If you say nothing, they count anyway.": "Bir şey demezsen yine de sayarlar.",
+"Bring the fires": "Ateşler gelsin", "If you say nothing, they come anyway.": "Bir şey demezsen yine de gelirler.",
+"Read out the rules": "Kuralları oku", "Stay out of it": "Karışma", "If you say nothing, they go on arguing.": "Bir şey demezsen tartışma sürer.",
+"Go ahead": "Olsun", "Not this time": "Bu sefer olmaz", "If you say nothing, it goes ahead.": "Bir şey demezsen yapılır.",
+"Fire near the {b}!": "{b:in} yanında yangın var!", "The grass is on fire!": "Otlar yanıyor!", "It jumps from roof to roof, and faster in the wind.": "Çatıdan çatıya atlar, rüzgârda daha hızlı.",
+"Everybody to the fire": "Herkes yangına", "The alarm is out. Everybody who hears it drops what they're doing.": "Alarm çalıyor. Duyan işini bırakıp koşuyor.", "The fire is out. They're still running about with buckets.": "Yangın söndü. Hâlâ kovalarla koşturuyorlar.", "Enough": "Yeter", "Click the slip to see where it burns.": "Nerede yandığını görmek için karta tıkla.",
+"The hearth is cold. The next one who is up will light it.": "Ocak soğuk. İlk kalkan yakacak.", "The hearth is cold.": "Ocak soğuk.", "The hearth is cold. At night nobody lights it unless you ask. Once they're on their way to bed, not even then: it waits until morning.": "Ocak soğuk. Gece sen istemezsen kimse yakmaz. Herkes yatmaya gittiyse istesen de olmaz, sabahı bekler.", "The hearth is cold, and there's nothing left to burn. Wood first.": "Ocak soğuk, yakacak da kalmadı. Önce odun.", "Light it now": "Şimdi yak",
+"Half a load of wood, and a coal carried over from the {b}.": "Yarım yük odun ve {b:den} taşınan bir kor.", "Half a load of wood and an hour and a half of patience. No coal is left anywhere, so somebody has to strike the fire.": "Yarım yük odun ve bir buçuk saat sabır. Hiçbir yerde kor kalmadı, birinin ateşi baştan yakması lazım."
+}

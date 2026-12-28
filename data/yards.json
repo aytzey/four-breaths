@@ -1,0 +1,32 @@
+{
+"kinds": {
+"field": { "name": "Field", "short": "Field", "icon": "mal_arpa", "for": "Barley and beans", "line": "Pull over the ground. What's painted gets tilled.", "many": "{n} tiles", "one": "1 tile" },
+"wood": { "name": "Wood", "short": "Wood", "icon": "mal_odun", "for": "Cut trees for fires and houses", "line": "Whatever stands here is felled when it's grown.", "many": "{n} trees", "one": "1 tree", "none": "no trees" },
+"store": { "name": "Storage Yard", "short": "Storage", "icon": "si_ambar", "for": "Room for goods, but no roof", "line": "Things pile up here, under the open sky.", "many": "room for {n} heaps", "one": "room for 1 heap" },
+"drying": { "name": "Drying Yard", "short": "Drying", "icon": "mal_kis_baligi", "for": "Keeps fish, dries wood", "line": "Racks for fish and herbs. They want wind.", "many": "{n} racks", "one": "1 rack" },
+"burial": { "name": "Burial Ground", "short": "Burial", "icon": "mal_tutsu", "for": "A place for the dead", "line": "One place for each name.", "many": "{n} places", "one": "1 place" },
+"gather": { "name": "Gathering Patch", "short": "Gather", "icon": "mal_meyve", "for": "Berries, eggs and mushrooms", "line": "Eggs in spring, berries in summer, mushrooms in autumn. In winter, nothing.", "none": "nothing to find" },
+"fish": { "name": "Fishing Spot", "short": "Fish", "icon": "kalip_olta", "for": "Fish, all year round", "line": "At the water's edge, all year round.", "none": "no water here" },
+"dig": { "name": "Pit", "short": "Dig", "icon": "mal_tas", "for": "Stone, clay and sand", "line": "Stone at boulders and on bare rock, clay in damp hollows and by streams, sand on warm or black ground.", "none": "nothing to dig here" }
+},
+"keys": "Right button: takes away  ·  Wheel: wider brush  ·  Esc: done",
+"soil": [ "thin soil", "fair soil", "deep soil" ],
+"stand": {"bare": "Not sown yet. Fully sown:", "ripe1": "One tile is ripe.", "ripe": "{n} tiles are ripe.", "in1": "{p}% grown. Ripe by tomorrow.", "in": "{p}% grown. Ripe in {n} days.", "feeds": ["about {n} meals, not a day for all {m}", "about {n} meals, a day for all {m}", "about {n} meals, {d} days for all {m}"]},
+"crop": "What shall grow here?",
+"draw": "Draw more",
+"into": "added to the {place}",
+"spare": "Let it grow",
+"finds": {"dig": "What shall they dig for first?", "ready": "{n} of {m}", "quick": "Quick to get: {all}. After that it goes slowly.", "keep": "How much shall lie ready?", "room": "a fair heap", "first": "What shall they look for first?", "here": "In the water here", "left": "{n} loads left", "left1": "one load left", "gone": "none left", "load1": "one load of {g}", "load": "{n} loads of {g}", "yes": "They look for this first. Click again, and they take what comes.", "no": "Click, and they look for this first."},
+"remove": {"name": "Remove", "sure": "Really remove it?", "key": "The Delete key does the same.", "crop1": "What grows on one tile is lost.", "crop": "What grows on {n} tiles is lost.", "heap1": "The heap stays where it is.", "heap": "The {n} heaps stay where they are."},
+"takes": {"name": "What is kept here?", "how": "Click what should go somewhere else.", "yes": "Kept here. Click, and it goes elsewhere.", "no": "Goes elsewhere. Click, and it stays here."},
+"land": "The land",
+"press": "Click a name on the ground to open its card.",
+"paths": {"name": "Paths", "short": ["Dirt", "Stone", "Boards"], "down": "Take down"},
+"cut": "Cut here again",
+"tired": "tired soil",
+"warm": "warm ground",
+"damp": [ "dry", "damp", "wet in spring" ],
+"wind": [ "windy", "some wind", "still air" ],
+"way": "{n} steps to the hearth",
+"no": { "soil": "Only soil here, no stone or clay.", "hot": "Too hot.", "path": "There's a path here.", "rock": "Nothing but rock under the grass.", "water": "Not on water.", "dry": "Too far from the water.", "steep": "Too steep.", "taken": "Something stands here.", "other": "That's another yard.", "full": "That's as big as one place gets." }
+}

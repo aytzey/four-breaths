@@ -1,0 +1,21 @@
+refs: raw/ui_mal1.png
+A sheet of 16 separate small pictures for the interface of a calm city-building and crafting game, in a strict grid of 4 columns and 4 rows, 1024x1024 square. names: 4 128 (the words in square brackets are names for you: write NO letters, numbers or labels anywhere in the picture).
+The ground of the whole sheet is one single, perfectly flat, pure magenta (#FF00FF), without paper texture, without gradient, without shadows, frames, lines or cells. Every picture stands alone in the middle of its own cell and fills about 70% of it, with wide empty magenta gaps on all sides; nothing touches or crosses into a neighbour's cell. No magenta, pink or violet light on the things themselves.
+One hand for all: thick gouache painting, warm, a little textured, few big shapes, clear light from the upper left, soft painted edge, a slightly darker rim in the object's own colour that keeps it readable on cream paper as well as on dark wood; strong silhouette, one clear thing for each cell, readable when it is only 40 pixels wide. Not a photograph, not 3D plastic, no black outline, no cast shadow, no sparkles. An original design, not from any known film, series or game.
+Paint in exactly the same hand, paint, light and size of things as the attached sheet. The cells, row by row from the left:
+[kalip_olta] a short bamboo fishing rod with a copper reel, a thick line and a hook with a red float
+[kalip_mekik] a boat-shaped wooden weaving shuttle with a bobbin of indigo thread in the middle
+[kalip_firca] a big calligraphy brush with a bamboo handle and a dark, pointed, ink-wet tip
+[kalip_defter] a thick closed notebook with a brown leather cover, a copper clasp and a turquoise ribbon
+[kalip_ruzgar_cani] a wind chime: one round bronze bell under a wooden disc with three hanging metal tubes and a turquoise paper leaf at the bottom
+[kalip_davul] a big round red drum with a cream drumhead and copper studs, two thick beaters crossed in front
+[kalip_kaval] a wooden shepherd's flute, lying slantwise, with finger holes and two copper rings
+[kalip_saz] a long-necked lute with a pear-shaped body of warm striped wood, three strings
+[kalip_muzik_kutusu] a small open wooden music box with a golden pinned cylinder and a crank
+[kalip_kaftan] a festive long coat spread out with wide sleeves, deep indigo with a cream collar and golden hem
+[kalip_hali] a rolled-up carpet, half unrolled, deep red with a simple cream and saffron diamond pattern and fringes
+[kalip_yastik] a plump square cushion in turquoise with cream piping and four tassels
+[kalip_semsiye] an open paper umbrella with bamboo ribs in saffron and cream panels, seen from the side
+[kalip_kolye] a necklace of round jade beads with one shining pearl pendant in gold
+[kalip_ucurtma] a diamond-shaped kite in coral, cream and turquoise with a long curled ribbon tail
+[kalip_topac] a wooden spinning top with painted red, saffron and green rings

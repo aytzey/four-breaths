@@ -1,0 +1,162 @@
+[
+{"key": "mirel", "name": "Mirel the silk trader", "when": {"built": "iskele"},
+ "hook": ["There's a sail on the horizon. The person under it is steering with both eyes shut.", "Mirel is on the way. She's still afraid of the sea, and silk still travels by sea."],
+ "brings": {"ipek": 3, "safran": 1}, "wants": {"kumas": 4, "civit": 4, "cay": 4},
+ "visits": [
+ {"hook": "A boat full of silk is due tomorrow. They say the woman rowing it can't look at the water.", "text": "She's afraid of the sea and travels by boat. “Silk won't go over the mountains,” she says, “it snags on everything.” She asked for a glass of water and drank it without looking."},
+ {"text": "This time she came with one eye open. Halfway here she met a whale. The whale ignored her. That suited them both."},
+ {"text": "Nuvali offered to teach her to swim: “What do you lose if you sink?” Mirel handed him a long written answer. It ends with “not tomorrow either.”"},
+ {"hook": "Word from Mirel: “I have a surprise this time. No crowds on the Landing, please.”", "text": "She stepped off the Landing into the water. Up to her knees. She came out shivering and held out a bolt of silk: “Let's celebrate, and don't tell anyone.” The whole valley knows.", "gives": {"ipek": 2}}],
+ "again": [{"text": "She rows with both eyes open now. She hits the shore more often, and enjoys it more."}, {"text": "She sold silk with her feet in the water. The water does the haggling, she says. She only passes it on."}]},
+
+{"key": "salyan", "name": "Salyan the mailman", "when": {"day": 1},
+ "hook": ["A mailbag has been seen on the mountain road. There's a very slow mailman under it.", "Yesterday Salyan sent word: “I'll be there tomorrow.” The message got here before he did."],
+ "brings": {"kagit": 6, "ipek": 2}, "wants": {"corek": 3, "meyve": 5, "cay": 3},
+ "visits": [
+ {"hook": "Someone is coming down the mountain road. He's been coming down it since yesterday. He should be here tomorrow.", "text": "He brought a letter, two generations late. “It was a nice walk,” he said. The letter is for Dumae. Someone wants a soup recipe, urgently."},
+ {"text": "Nuvali got a letter too. There's a question mark on the envelope and nothing inside. Nuvali loves it. He's writing back."},
+ {"text": "At the bottom of the bag was a note for Orukan: “Will the glasses be ready tomorrow?” It was written in our grandparents' time. “Tomorrow,” said Orukan, and went to light the furnace."},
+ {"hook": "Salyan is running this time. The people who saw it asked each other whether they'd seen it.", "text": "He came running. He'd found a letter with his own name on it and was too nervous to read it. Pemso read it out: “Take your time.” Signed, his mother. He sat down and asked for tea.", "gives": {"altin": 1}}],
+ "again": [{"text": "He brought today's mail today. He kept one letter in his pocket, so as not to lose the habit."}, {"text": "His shoes are worn out, but he doesn't blame the road. He sat for half an hour. He doesn't call it a break, he calls it sorting."}]},
+
+{"key": "kedi", "name": "Purser the harbor cat", "when": {"built": "iskele"},
+ "hook": ["The Landing smells of fish. We're not the only ones who noticed.", "There are small wet paw prints on the shore. They go somewhere and come back."],
+ "brings": {"inci": 2, "sedef": 3}, "wants": {"balik": 5},
+ "visits": [
+ {"hook": "A crate is drifting this way. Somebody's sitting on it. Small, furry, calm.", "text": "A cat arrived on a crate. She put down two pearls, looked at the fish stall, looked at you. The children call her Purser. She doesn't haggle."},
+ {"text": "Same crate, same face. She explained, by saying nothing, that the last fish was small."},
+ {"text": "There's a second cat this time. It sits at the back and watches the deal. An apprentice, we think."},
+ {"hook": "Something is moving in the crate today. Several somethings.", "text": "Four kittens got off the crate and moved into the storehouse. Purser sat on the Landing and, for the first time, didn't want anything. We gave her fish anyway.", "gives": {"inci": 3}, "joy": 5}],
+ "again": [{"text": "She checked on her kittens, took her fish and left her pearls. The sum was right. We counted twice."}, {"text": "She lay in the sun on the Landing all day. At closing time she woke up and did her shopping."}]},
+
+{"key": "olto", "name": "Olto and Bolto the amber twins", "when": {"chapter": 2},
+ "hook": ["Two people are coming in one boat without fighting. That's because they aren't speaking.", "There's a boat going in circles out there. The two in it are rowing in different directions."],
+ "brings": {"kehribar": 3, "altin": 1}, "wants": {"kandil": 3, "biber": 4, "comlek": 3},
+ "visits": [
+ {"text": "They're twins, and they haven't spoken for three years. “Tell my brother that's the price,” said Olto. Bolto was standing half a step away."},
+ {"text": "Today they both haggled with you, separately, over the same amber. We asked what the fight was about. “He knows,” they both said."},
+ {"text": "Now we know: the last bun. Each thinks the other one ate it. Dumae went into the kitchen without a word."},
+ {"hook": "There's laughter from the shore. Two voices, exactly together.", "text": "They're talking, and they won't stop. They had three years saved up. A seagull ate the bun, that's the official finding. The amber's on them today.", "gives": {"kehribar": 2}}],
+ "again": [{"text": "They speak at the same time and name the same price. If you want to haggle, you have to separate them."}, {"text": "There's a third oar in the boat. In case the seagull comes."}]},
+
+{"key": "karsu", "name": "Karso the stargazer", "when": {"chapter": 2},
+ "hook": ["A star fell last night. Somebody's running after it.", "Someone is walking over the hills, looking at the sky. He's fallen down three times. He's still looking."],
+ "brings": {"gok_demiri": 2, "ay_tasi": 1}, "wants": {"celik": 3, "corek": 4, "komur": 5},
+ "visits": [
+ {"text": "He collects fallen stars. “This one's still warm,” he said, and held out a piece of sky iron. It was cold. We didn't say anything."},
+ {"text": "He's worked out where a star will land: right in the middle of the square. He waited there all day. He met a lot of people."},
+ {"text": "The star didn't come. “The math was right,” he said. “The star was wrong.” The children made a wish anyway, so it wouldn't go to waste."},
+ {"hook": "Karso has found something. It takes two people to carry it.", "text": "He brought his biggest piece and wouldn't sell it. He gave it to you. “All those years I looked up. This is the first place where I looked down.” He'd tripped over it.", "gives": {"gok_demiri": 2}}],
+ "again": [{"text": "No stars tonight, he says. He brought a blanket for two anyway. You never know."}, {"text": "He has a stiff neck and can only look right. The stars on the left are a little hurt."}]},
+
+{"key": "zaferya", "name": "Zaferya the saffron seller", "when": {"chapter": 2},
+ "hook": ["There's an old lady on the road who won't stop counting. She's at nine thousand.", "Somebody with yellow fingers is coming. She counts as she comes."],
+ "brings": {"safran": 3, "ipek": 2}, "wants": {"pirinc": 5, "tuz": 4, "porselen_tozu": 2},
+ "visits": [
+ {"text": "She sells saffron by the thread and counts every one. If you interrupt, she starts over. We interrupted three times. We didn't know."},
+ {"text": "She had cotton in her ears this time, so we haggled by hand signals. Dumae's took a very long time."},
+ {"text": "She doesn't know what comes after ten thousand, she admitted. She goes back to one. We didn't tell anybody. We wrote it down here."},
+ {"hook": "Zaferya isn't counting this time. We hope nothing's wrong.", "text": "She handed it over without counting. We asked how many threads. “A handful,” she said, and surprised herself. That night she slept for ten hours, for the first time. We counted.", "gives": {"safran": 2}}],
+ "again": [{"text": "She sells by the handful now. She uses the spare numbers on sheep."}, {"text": "She gave Dumae ten threads without counting. Dumae counted. Eleven. Neither of them said a word."}]},
+
+{"key": "leprik", "name": "Leprik the gold beater", "when": {"chapter": 2},
+ "hook": ["Please close the windows for tomorrow's guest. His gold flies away.", "Leprik is on the road and the wind is asleep. Nobody wake it."],
+ "brings": {"altin": 2, "ipek": 1, "lak": 3}, "wants": {"yun": 5, "kagit": 5, "surup": 2},
+ "visits": [
+ {"text": "He beats gold so thin that it flies off when you speak. He whispered, so we whispered. Then Dumae said hello."},
+ {"text": "The gold from last time is still on the ceiling. Leprik looked up. “It suits you,” he said, and didn't charge for it."},
+ {"text": "He felt a sneeze coming, shut his book and ran outside. There's a goat on the slope that's partly gold now."},
+ {"hook": "Leprik is bringing a very small box, very carefully.", "text": "In the box was the thinnest leaf he's ever made. There's only one. He put it in your hand, blew, and off it went. “Now I have to make another,” he said. He was very happy.", "gives": {"altin": 2}}],
+ "again": [{"text": "He asked about the golden goat. She's well, we said. A little stuck-up."}, {"text": "He brought a curtain and did his haggling from behind it. It saves breath."}]},
+
+{"key": "nimra", "name": "Nimra the night owl", "when": {"chapter": 2},
+ "hook": ["Nobody ever sees tomorrow's guest by day. We made up the bed and drew the curtains.", "Nimra is following the moon here. The moon is slow. She's slower."],
+ "brings": {"ay_tasi": 2, "gok_demiri": 1, "kristal": 2}, "wants": {"kandil": 3, "tutsu": 3, "cam": 3},
+ "visits": [
+ {"text": "She came in the morning and slept until evening. When she woke up, she said, “Pretty valley,” in the dark. As far as we know, she's right."},
+ {"text": "She told us how she collects moonstones. When the moon is on the water, she reaches in. Nuvali tried it. He got a fish."},
+ {"text": "She's never seen daytime. She asked what color it is. Everyone said something else. She liked Pemso's answer best. It turned out to be a dream of his."},
+ {"hook": "Nimra is going to try to stay awake this time. Three cups of tea are ready.", "text": "She watched the sunrise without a word. Then she said, “I didn't expect it to be so loud.” She meant the birds. Then she slept.", "gives": {"ay_tasi": 2}}],
+ "again": [{"text": "She stayed up until noon, a record. Then she fell asleep standing, in the middle of the square. We walked around her."}, {"text": "She came in a very wide hat. She keeps the night under it, she says."}]},
+
+{"key": "tilbe", "name": "Tilby the mapmaker", "when": {"day": 4},
+ "hook": ["Someone is walking around the valley for the fourth time. We think she'll find us tomorrow.", "On Tilby's map this place is a lake. She's bringing a boat. Overland."],
+ "brings": {"kagit": 4, "kehribar": 1, "gok_demiri": 1}, "wants": {"meyve": 5, "balik": 4},
+ "visits": [
+ {"text": "She makes maps, and she was lost. “I'm not lost,” she said. “My map is early.” She asked for a day to draw the valley."},
+ {"text": "She brought the map. The hearth is in the middle, the houses are around it, and where the sea should be there's her thumbprint. The ink was still wet."},
+ {"text": "She asked what every path is called. They didn't have names. An hour later the children had named them all. One is called My Knee. That's where you fall."},
+ {"hook": "Tilby is coming straight here this time, without asking anybody.", "text": "She found the way on the first try. With her own map. She sat down by the water and cried a little. “It's the wind,” she said. You keep the map. She knows it by heart.", "gives": {"kehribar": 1, "kagit": 6}, "joy": 3}],
+ "again": [{"text": "The map is out of date, the town has grown. She added the new houses, and a cat by the water, to scale."}, {"text": "She got lost on purpose today. She came back after two hours, very pleased."}]},
+
+{"key": "huvane", "name": "Huvane the storyteller", "when": {"people": 10},
+ "hook": ["Huvane is on the way. Everyone remembers a different place where the story stopped.", "There's a story tomorrow. The children are saving seats already. The grown-ups say they're only going for the children."],
+ "brings": {"tutsu": 3, "ipek": 2, "kehribar": 1}, "wants": {"cay": 4, "corek": 3},
+ "visits": [
+ {"hook": "A storyteller is coming tomorrow. They say he always stops at the best part.", "text": "“A man built a door in the sea,” he began. We all went quiet. “He opened it, and…” He finished his tea and got up."},
+ {"text": "“A pair of shoes came out of the door, with nobody in them. The shoes went home.” Whose home, we asked. It was getting late, he said."},
+ {"text": "“It was the man's own house. For half a lifetime there had been one plate too many on the table.” Dumae sniffled. It was the onions. There were no onions."},
+ {"hook": "Huvane is going to finish the story. Nobody's doing any work today already.", "text": "“The man sat down at the plate, and the soup was still hot.” That's the whole story. Nobody moved. Then we all got up at once to put wood on the fire.", "gives": {"ipek": 1}, "joy": 6}],
+ "again": [{"text": "He started a new one: “A fox asked his neighbor for some salt…” The rest comes next time. The fox would like to know too."}, {"text": "He let the children tell the story today. They stopped at the best part too. Huvane was furious, and very proud."}]},
+
+{"key": "pelo", "name": "Pelo and Mayor the goat", "when": {"day": 3},
+ "hook": ["A boy and a goat are coming down the slope. It's not clear who's bringing whom.", "They're coming to sell Mayor again. Mayor has been told."],
+ "brings": {"yun": 6, "safran": 1, "kehribar": 1}, "wants": {"arpa": 5, "corek": 3},
+ "visits": [
+ {"text": "Pelo has to sell his goat, his mother says so. The goat's name is Mayor. Mayor didn't like the look of us. We said we'd take some wool, then."},
+ {"text": "A serious buyer turned up today. Mayor ate his hat. That was the end of it, and Pelo was all smiles."},
+ {"text": "Pelo has doubled the price so that nobody buys. We said that's far too much, very sadly. We were all relieved."},
+ {"hook": "Pelo is coming at a run, with the goat in front. There seems to be news.", "text": "His mother has given up. Mayor is family now. They brought a sack of wool to celebrate. Mayor asked for half of it back on the way, and ate it.", "gives": {"yun": 10, "safran": 1}, "joy": 4}],
+ "again": [{"text": "Nothing for sale, they just came to visit. Mayor inspected the storehouse and left it a few things short."}, {"text": "Pelo has grown. Mayor doesn't accept this. They measured back to back."}]},
+
+{"key": "bertulu", "name": "Bertulu the cook", "when": {"built": "kaya_asevi"},
+ "hook": ["Somebody has been asking about Dumae's soup. His mustache looks stuck on.", "Bertulu is coming. He's bringing an empty notebook and a full appetite."],
+ "brings": {"biber": 5, "safran": 2, "bal": 3}, "wants": {"pirinc": 4, "corek": 4},
+ "visits": [
+ {"hook": "“An ordinary traveler” is coming tomorrow. He sent word himself and wrote “ordinary” three times.", "text": "The ordinary traveler had three bowls of soup and wrote in his notebook after each one. His mustache fell in. Dumae didn't say a word. She brought him another bowl."},
+ {"text": "He came as a fisherman this time, holding the fish upside down. Dumae gave him the recipe and left out one ingredient. She forgot, she says."},
+ {"text": "“It's not working,” he said. No disguise this time. He and Dumae shut themselves in the kitchen. First there was shouting, then laughing, then a wonderful smell."},
+ {"hook": "Bertulu wants the kitchen tonight. Dumae gave him the key and can't believe it herself.", "text": "He cooked for everyone. Dumae tasted it, said nothing for a long time and asked for more. Bertulu closed his notebook. “That was the last page,” he said.", "gives": {"safran": 2, "biber": 6}, "joy": 6}],
+ "again": [{"text": "Two cooks, one pot. Both of them salted it. Nobody dared to say so."}, {"text": "He's opened his own kitchen, half a day from here. He brought us the first plate. It was still warm. We don't know how."}]},
+
+{"key": "tikar", "name": "Tikko the clock seller", "when": {"chapter": 2},
+ "hook": ["Somebody is arriving right on time tomorrow. What time, he didn't say.", "Something is coming, and it's ticking. The birds have picked up the rhythm."],
+ "brings": {"tunc": 3, "altin": 1, "gok_demiri": 1}, "wants": {"kristal": 2, "iplik": 4, "cay": 3},
+ "visits": [
+ {"text": "He sells clocks. Nobody here asks the time. “When do you get up?” he asked. “When we wake up,” we said. He wrote it down. His hand was shaking."},
+ {"text": "He was late, for the first time in his life. He'd waited for a snail to cross. We asked if he was sorry. He thought about it and didn't look at his watch."},
+ {"text": "All his clocks run a little slow here. He looked for the cause and couldn't find it. It may be us."},
+ {"hook": "Tikko is on his way, but there's no ticking. We're curious.", "text": "He melted down all his clocks and made one big wheel. It doesn't measure anything, it just turns. “I've retired,” he said, at four o'clock. Or five.", "gives": {"tunc": 4, "altin": 1}, "joy": 4}],
+ "again": [{"text": "He didn't sell anything and didn't buy anything. He sat by the hearth and asked, “How long have I been here?” Then he laughed before we could answer."}, {"text": "He looked at the wheel's shadow and knew it was noon. Dumae was already banging the ladle."}]},
+
+{"key": "eflin", "name": "Eflin the painter", "when": {"people": 14},
+ "hook": ["Eflin's brushes got here first. She's been held up by a cloud.", "We're being painted tomorrow. “I don't care,” said Orukan, and combed her hair."],
+ "brings": {"toprak_boya": 5, "kehribar": 1, "ay_tasi": 1}, "wants": {"kagit": 5, "sedef": 4, "recine": 4},
+ "visits": [
+ {"hook": "A painter is coming tomorrow. Dumae made everybody wash their face.", "text": "She's painting the valley. On the first day she only did the sky. “I do the biggest thing first,” she said."},
+ {"text": "She painted the houses and put no people in. “Nobody stands still,” she said. She had a point. We were all behind her, looking at the canvas."},
+ {"text": "She sat the four elders down side by side. Orukan chose which side of her face. The result is four people looking in four directions. It's a perfect likeness."},
+ {"hook": "The painting is finished. Eflin won't take the cloth off until you're there.", "text": "Everyone's in it. By the hearth she left a gap, the size of one person. “That's you, Keeper,” she said, “but you never stand still.”", "gives": {"kehribar": 2}, "joy": 6}],
+ "again": [{"text": "She fitted the new people in. The cat's in it twice. The cat moved."}, {"text": "Today she only painted the smoke from the hearth. It kept changing. Now there are twelve paintings."}]},
+
+{"key": "ufak", "name": "King Pebble", "when": {"chapter": 3},
+ "hook": ["They say a king is coming. With a crown, in a rowboat, doing the rowing himself.", "King Pebble is on his way. He travels when his kingdom is under water."],
+ "brings": {"altin": 2, "sedef": 4, "ay_tasi": 1}, "wants": {"tas": 8, "comlek": 3, "corek": 4},
+ "visits": [
+ {"text": "His kingdom is a rock. It's under water twice a day. “I stay on my throne,” he said. “My throne is a boat.” We asked about his people. One seagull."},
+ {"text": "He's looking for stones to make his kingdom bigger. Two armfuls would do. We asked him to pay a tax. He laughed, thought about it and gave us a shell."},
+ {"text": "The seagull rebelled. The king came straight from the peace talks with a fishy pocket. They've reached an agreement. The seagull is prime minister now."},
+ {"hook": "King Pebble is coming back with a heavy load. It's a sign, and it has our name on it.", "text": "He put up a sign at the edge of the valley: “Friendly Country.” In small letters underneath: “Save me a bed at high tide.” We did. The crown is on the nightstand.", "gives": {"altin": 2, "ay_tasi": 1}}],
+ "again": [{"text": "He came with the prime minister. Talks continue at the fish stall."}, {"text": "He planted a flower in his kingdom, in a pot, so it can come aboard at high tide. That's citizen number two."}]},
+
+{"key": "tozan", "sure": true, "name": "Tozzo the chimney sweep", "when": {"chapter": 2, "before": 6},
+ "hook": ["Somebody with a long brush has set out, on the right road this time. So he says."],
+ "brings": {"komur": 8, "obsidyen": 2, "gok_demiri": 1}, "wants": {"corek": 3, "tuz": 4},
+ "visits": [
+ {"hook": "A man with soot on his face is asking for directions. The address is from our grandparents' time.", "text": "He has an old address: “Four stubborn people, one hearth.” Could this be it? It could, we said. He went to check the next valley, to be sure."},
+ {"hook": "Somebody with a long brush is coming. On the wrong road again.", "text": "The next valley has four stubborn people too, but no hearth. It wasn't a wasted trip. He got one of them to make up with the others. That leaves three."},
+ {"hook": "The chimney sweep is sitting by the road, taking the lining out of his coat. Tomorrow he'll show us what he found.", "text": "He found the work order, in the lining of his coat. It has a date, a signature and a soup stain. The signature is the old Keeper's. He looked at the hearth. “Soon,” he said."}],
+ "again": [{"text": "“Let me know when it's time,” he said, and had some tea. We didn't ask time for what, and he didn't say."}],
+ "last_hook": "A man with a long brush is standing at the mouth of the valley, washing his face. He always does that before work, he says.",
+ "last": {"text": "“I was called about a chimney, in your grandparents' time,” he said. “Am I late?” He swept it in an hour. Out came three birds' nests and a slipper. The slipper is Pemso's.", "gives": {"tutsu": 3, "recine": 4}}}
+]

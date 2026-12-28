@@ -1,0 +1,20 @@
+[
+ {"do": "new", "seed": 7, "winter": false, "wait": 2},
+ {"do": "place", "def": "kaya_konak", "x": 58, "y": 70, "now": true},
+ {"do": "camera", "x": 58, "y": 68, "far": 26, "pitch": 40, "yaw": 0, "wait": 1},
+ {"do": "console", "line": "obj gc", "wait": 2},
+ {"do": "speed", "speed": 0},
+ {"do": "mouse", "x": 0.52, "y": 0.945},
+ {"do": "touch", "x": 0.52, "y": 0.945, "wait": 0.2},
+ {"do": "touch", "x": 0.52, "y": 0.945, "down": true, "wait": 0.2},
+ {"do": "touch", "x": 0.52, "y": 0.945, "down": false, "wait": 0.4},
+ {"do": "expect", "building": 0},
+ {"do": "shot", "name": "dugme"},
+ {"do": "page", "page": ""},
+ {"do": "mouse", "x": 0.8, "y": 0.75},
+ {"do": "touch", "x": 0.8, "y": 0.75, "wait": 0.2},
+ {"do": "touch", "x": 0.8, "y": 0.75, "down": true, "wait": 0.2},
+ {"do": "touch", "x": 0.8, "y": 0.75, "down": false, "wait": 0.4},
+ {"do": "expect", "building": 1},
+ {"do": "shot", "name": "ev"}
+]

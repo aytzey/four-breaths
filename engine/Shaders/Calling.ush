@@ -1,0 +1,149 @@
+#pragma once
+// What callers move (Life/NefesCalling.cpp, docs/CALLING.md): fire like soft glass, water like a brook, stone that walks. Wind is only seen in what it carries and bends. Lengths in cm.
+
+/** A cubic curve from 0 over A and B to C, and the way it goes. */
+float3 NefesBow(float3 A, float3 B, float3 C, float u) { const float v = 1 - u; return 3 * u * v * (v * A + u * B) + u * u * u * C; }
+float3 NefesBowGo(float3 A, float3 B, float3 C, float u) { const float v = 1 - u; return 3 * v * v * A + 6 * u * v * (B - A) + 3 * u * u * (C - B); }
+/** A stroke is a chain of strips, one for each piece of its curve. X: 0 to 100 along the piece; Span: cm of the whole stroke at its two ends, then the tail and the head of what is there now. S: cm on the stroke, K: cm to the tail and to the head. */
+float3 NefesStroke(float X, float3 A, float3 B, float3 C, float4 Span, out float3 Go, out float S, out float2 K)
+{
+	S = clamp(lerp(Span.x, Span.y, X / 100), Span.z, Span.w); K = float2(S - Span.z, Span.w - S);
+	const float u = saturate((S - Span.x) / max(Span.y - Span.x, .1));
+	Go = normalize(NefesBowGo(A, B, C, u) + float3(0, 0, .001));
+	return NefesBow(A, B, C, u);
+}
+
+// ---------------------------------------------------------------- fire: a gather of soft glass that hangs, sags and turns
+/** Half the thickness: a thread drawn out of a heavy drop at its head. Fat: 0 the thread alone, 1 the drop at the head. */
+float NefesGlassWide(float S, float2 K, float Wide, float Fat, float T)
+{
+	const float r = Wide * 1.05, h = saturate(K.y / r), Round = sqrt(h * (2 - h)), d = (K.y - Wide * 1.15) / (Wide * 1.25), Drop = exp(-d * d);
+	return Wide * (lerp(.40 + .10 * sin(S / Wide * .8 - T * .9), .26, Fat * .5) * smoothstep(0, Wide * 3.2, K.x) + Drop * Fat * (1 + .06 * sin(T * 2.1)) * smoothstep(Wide * .5, Wide * 2.6, K.x)) * Round;
+}
+static const float NefesLick = .75;       // how far the small flames may stand out of the glass, in its width
+float3 NefesGlassMove(float3 At, float3 A, float3 B, float3 C, float4 Span, float Wide, float Fat, float3 Eye, float T)
+{
+	float3 Go; float S; float2 K; const float3 P = NefesStroke(At.x, A, B, C, Span, Go, S, K);
+	const float3 Side = normalize(cross(Go, Eye - P) + float3(0, 0, .001)), Up = Side * (Side.z < 0 ? -1 : 1);
+	const float w = NefesGlassWide(S, K, Wide, Fat, T), Room = min(w * 3, Wide * NefesLick);
+	return P + Side * At.y / 50 * (w + Room) - At;
+}
+/** rgb and whether there is anything. Up: 1 when the +y side of the strip looks to the sky, -1 when the other does. */
+float4 NefesGlass(float3 At, float3 A, float3 B, float3 C, float4 Span, float Wide, float Fat, float3 Eye, float T, float Seed)
+{
+	float3 Go; float S; float2 K; const float3 P = NefesStroke(At.x, A, B, C, Span, Go, S, K), Side = normalize(cross(Go, Eye - P) + float3(0, 0, .001));
+	const float w = NefesGlassWide(S, K, Wide, Fat, T), Room = min(w * 3, Wide * NefesLick), y = At.y / 50 * (w + Room), q = y / max(w, .01), t = T + Seed * 17;
+	if (abs(q) < 1)
+	{
+		// Glass: a dark skin, the glow of the heart, threads that wind round it as it turns, and one light of the sky on its shoulder.
+		const float h = sqrt(1 - q * q), Turn = asin(q) * 1.1 + S / Wide * .9 - t * 1.5, Vein = NefesNoise(float2(Turn * .9, S / Wide * .35 + Seed * 9)), Up = Side.z < 0 ? -q : q;
+		const float Heat = h * .78 + (Vein - .5) * .55 - Up * .16 + .10 * sin(Turn * 2);
+		float3 c = lerp(float3(.16, .016, .012), float3(.46, .045, .010), smoothstep(.20, .27, Heat));
+		c = lerp(c, float3(.78, .150, .012), smoothstep(.42, .50, Heat)); c = lerp(c, float3(.92, .34, .040), smoothstep(.66, .75, Heat)); c = lerp(c, float3(1.0, .60, .19), smoothstep(.92, 1.02, Heat));
+		c = lerp(c, float3(1, .86, .66), .8 * smoothstep(.10, .05, abs(Up - .56 + .06 * sin(S / Wide * 2))) * smoothstep(.42, .5, NefesNoise(float2(S / Wide * 1.1 - t * .25, 3 + Seed))));
+		return float4(c, 1);
+	}
+	// Small flames that lick upwards from its back.
+	const float Over = abs(y) - w, Lean = S - Over * .5, Tall = Room * (.95 * smoothstep(.38, .85, NefesNoise(float2(Lean / Wide * 1.5 + t * .5, t * 1.3))) + .25 * NefesNoise(float2(Lean / Wide * 4, t * 2.6)));
+	const float d = (Tall * (Side.z * y > 0 ? 1 : .12) * saturate(abs(Side.z) * 1.6) - Over) / Wide;
+	return float4(lerp(lerp(float3(.42, .040, .010), float3(.78, .150, .012), smoothstep(.05, .10, d)), float3(.95, .42, .07), smoothstep(.26, .32, d)), d > 0);
+}
+
+// ---------------------------------------------------------------- the big forms: paint that hangs in the air behind a hand (Life/NefesForms.cpp)
+/** Across the stroke, turned to the eye. */
+float3 NefesFaces(float3 Go, float3 ToEye) { return normalize(cross(Go, ToEye) + float3(0, 0, .001)); }
+/** Water: round where the hand leads it, thinner and thinner to the end, and it swells as it goes. */
+float NefesRibbonWide(float S, float2 K, float Wide, float T, float Seed, float State)
+{
+	const float h = saturate(K.y / (Wide * 1.4)), t = T * saturate(1 - State) + Seed * 7;
+	return Wide * sqrt(h * (2 - h)) * pow(saturate(K.x / (Wide * 9)), .55) * (.74 + .42 * NefesNoise(float2(S / Wide * .32 - t * 1.1, Seed * 9)) + .10 * sin(S / Wide * .9 - t * 5));
+}
+float4 NefesRibbon(float3 At, float3 A, float3 B, float3 C, float4 Span, float Wide, float State, float Ring, float Long, float3 Eye, float T, float Seed, out float3 N)
+{
+	float3 Go; float S; float2 K; const float3 P = NefesStroke(At.x, A, B, C, Span, Go, S, K), Look = normalize(Eye - P), Side = NefesFaces(Go, Look);
+	const float y = At.y / 50, up = Side.z < 0 ? -y : y, a = abs(y), s = S / Wide, t = T * saturate(1 - State) + Seed * 5;
+	N = normalize(Look * sqrt(saturate(1.05 - y * y)) * .4 + Side * y * .5 + float3(0, 0, .2) + View.DirectionalLightDirection);      // light goes through it: its far side is never dark
+	if (State > 1.5)
+	{	// Dust in a wind: nothing but a few dry strokes of a wide brush.
+		const float Hair = NefesNoise(float2(s * .10 - T * .3 + Seed * 9, y * 5.5 + Seed * 13)) + .30 * NefesNoise(float2(s * .5 - T, y * 13)), End = saturate(min(K.x, K.y) / (Long * .4));
+		return float4(lerp(float3(.62, .60, .52), float3(.86, .86, .82), smoothstep(.70, .95, Hair)), Hair > 1.10 - .36 * End && a < .97);
+	}
+	// Three washes laid along the stroke, dark below and light on the shoulder.
+	const float Slow = NefesNoise(float2(s * .20 - t * 1.0, y * 1.7 + Seed * 7)), Fine = NefesNoise(float2(s * .55 - t * 2.0, y * 5 - Seed * 3));
+	float3 c = lerp(float3(.024, .105, .150), float3(.070, .235, .290), smoothstep(.34, .42, Slow + up * .22)); c = lerp(c, float3(.230, .460, .500), smoothstep(.54, .60, Slow * .7 + Fine * .3 + up * .20));
+	// A white edge that breaks off again and again, and the dark line of the brush around it all.
+	const float White = smoothstep(.44, .50, up + .26 * (Fine - .5)) * smoothstep(.84, .78, up) * smoothstep(.36, .44, NefesNoise(float2(s * .33 - t * .6, 3 + Seed)));
+	c = lerp(c, float3(.78, .86, .86), White); c = lerp(c, float3(.014, .050, .075), smoothstep(.86, .90, a + .06 * (Fine - .5)));
+	if (State > 0)
+	{	// Frozen: it stands, pale and stiff, with ferns of frost.
+		const float F = NefesNoise(float2(s * .9, y * 3 + Seed * 5)), Fern = smoothstep(.52, .60, NefesNoise(float2(s * 2.2 + 3 * NefesNoise(float2(s * 3, y * 6)), y * 5)));
+		float3 Ice = lerp(float3(.34, .50, .62), float3(.70, .80, .86), smoothstep(.40, .52, F + up * .15)); Ice = lerp(Ice, float3(.93, .96, .97), Fern * .75); c = lerp(c, lerp(Ice, float3(.10, .20, .28), smoothstep(.86, .90, a)), State);
+	}
+	// Its end tears into dry strokes of the brush.
+	const float Dry = NefesNoise(float2(s * .16 - t * .5, y * 6.5 + Seed * 11)) + .25 * NefesNoise(float2(s * .9, y * 13)), Tail = 1 - saturate(K.x / min(Wide * 7, Long * .5));
+	return float4(c, Dry > Tail * 1.05 - .02 && a < .97);
+}
+/** Fire: thin where it leaves the hand, full behind it, open at the end. */
+float NefesArcWide(float S, float2 K, float Wide, float T, float Seed, float Ring)
+{
+	const float h = saturate(K.y / (Wide * 2.2)); return Wide * lerp(.34 + .80 * h * (2 - h), 1, Ring) * (.84 + .34 * NefesNoise(float2(S / Wide * .5 + T * 3, Seed * 9)));
+}
+float4 NefesArc(float3 At, float3 A, float3 B, float3 C, float4 Span, float Wide, float State, float Ring, float Long, float3 Eye, float T, float Seed)
+{
+	float3 Go; float S; float2 K; const float3 P = NefesStroke(At.x, A, B, C, Span, Go, S, K), Side = NefesFaces(Go, Eye - P);
+	const float y = At.y / 50, up = Side.z < 0 ? -y : y, s = S / Wide, t = T + Seed * 7, Old = lerp(1 - saturate(K.x / max(Long, 1)), .30, Ring);
+	// Three to five tongues that run back from the head: long noise, pulled along the stroke, cuts them.
+	const float Tongue = NefesNoise(float2(s * .42 + t * 3.4, y * 2.1 + Seed * 5 + .25 * sin(s * .8 + t * 4))), Lick = NefesNoise(float2(s * 1.1 + t * 6.0, y * 3.4 - t * 1.2));
+	const float Heat = 1.12 - pow(abs(y + .16 * up), 1.5) * (.85 + .5 * Old) - Old * .62 - State * 1.05 + (Tongue - .5) * (.75 + .7 * Old) + (Lick - .5) * .34 - .10 * up;
+	float3 c = lerp(float3(.20, .012, .008), float3(.62, .060, .010), smoothstep(.27, .31, Heat)); c = lerp(c, float3(.98, .235, .018), smoothstep(.43, .48, Heat)); c = lerp(c, float3(1.0, .52, .085), smoothstep(.68, .73, Heat)); c = lerp(c, float3(1.0, .86, .46), smoothstep(.92, .97, Heat));
+	return float4(c, Heat > .20 && abs(y) < .98);
+}
+
+// ---------------------------------------------------------------- water: a brook that finds its own bed
+float NefesBrookWide(float S, float2 K, float Wide, float T, float Seed)
+{
+	const float h = saturate(K.y / (Wide * 1.3));
+	return Wide * sqrt(h * (2 - h)) * smoothstep(0, Wide * 4, K.x) * (.86 + .24 * NefesNoise(float2(S / Wide * .7 - T * .5, Seed * 9)) + .10 * sin(S / Wide * 1.6 - T * 3) + .22 * exp(-K.y / (Wide * 1.5)));
+}
+/** Yaw: where it is heading, level, at the two ends of the piece; needed where it climbs a wall. */
+void NefesBrookLies(float3 Go, float2 Yaw, float X, out float3 Side, out float3 Out)
+{
+	const float a = lerp(Yaw.x, Yaw.y, X / 100); const float3 Ahead = float3(cos(a), sin(a), 0);
+	Side = normalize(cross(float3(0, 0, 1), Go * float3(1, 1, 0) + Ahead * .05)); Out = normalize(cross(Go, Side));
+}
+float3 NefesBrookMove(float3 At, float3 A, float3 B, float3 C, float4 Span, float2 Yaw, float Wide, float T, float Seed)
+{
+	float3 Go, Side, Out; float S; float2 K; const float3 P = NefesStroke(At.x, A, B, C, Span, Go, S, K); NefesBrookLies(Go, Yaw, At.x, Side, Out);
+	const float y = At.y / 50, w = NefesBrookWide(S, K, Wide, T, Seed), Wave = .5 + .5 * sin(S / Wide * 2.3 - T * 5 + 2 * NefesNoise(float2(S / Wide * .5, T * .4)));
+	return P + Side * y * w + Out * (w * (.30 + .14 * Wave) * sqrt(saturate(1 - y * y)) - Wide * .10) - At;
+}
+/** Colour; N: how it is rounded. */
+float3 NefesBrook(float3 At, float3 A, float3 B, float3 C, float4 Span, float2 Yaw, float Wide, float T, float Seed, out float3 N)
+{
+	float3 Go, Side, Out; float S; float2 K; NefesStroke(At.x, A, B, C, Span, Go, S, K); NefesBrookLies(Go, Yaw, At.x, Side, Out);
+	const float y = At.y / 50, a = abs(y), s = S / Wide, t = T + Seed * 5;
+	N = normalize(Out * sqrt(saturate(1.02 - y * y)) + Side * y * .9 - Go * .25 * cos(s * 2.3 - T * 5));
+	// Long strokes of the brush that swim along: deep, middle, light; then the pale line on both rims, broken here and there, and foam where it feels its way.
+	const float Long = NefesNoise(float2(s * .26 - t * .8, y * 2.4 + Seed * 7)), Fine = NefesNoise(float2(s * .62 - t * 1.5, y * 6 - Seed * 3));
+	float3 c = lerp(float3(.014, .058, .100), float3(.034, .128, .178), smoothstep(.36, .50, Long + (1 - a) * .06)); c = lerp(c, float3(.090, .235, .275), smoothstep(.58, .68, Long * .6 + Fine * .4));
+	const float Rim = smoothstep(.80, .85, a + .10 * (Fine - .5)) * smoothstep(.40, .50, NefesNoise(float2(s * .42 - t * .35, y > 0 ? 3 : 8))), Glint = smoothstep(.74, .78, Fine) * smoothstep(.75, .55, a) * smoothstep(.5, .62, Long);
+	const float Foam = smoothstep(.62, .72, NefesNoise(float2(s * 2.2 - t, y * 4)) * .8 + .75 * exp(-K.y / (Wide * .8)) - .08);
+	return lerp(c, float3(.50, .64, .66), saturate(max(max(Rim * .85, Glint * .6), Foam)));
+}
+
+// ---------------------------------------------------------------- water that keeps still: cloth in the frost
+float3 NefesFrostMove(float3 At, float3 A, float3 B, float3 C, float4 Span, float2 Yaw, float Wide, float Seed)
+{
+	float3 Go, Side, Out; float S; float2 K; const float3 P = NefesStroke(At.x, A, B, C, Span, Go, S, K); NefesBrookLies(Go, Yaw, At.x, Side, Out);
+	const float y = At.y / 50, w = Wide * (.86 + .28 * NefesNoise(float2(S / 60, Seed * 9 + (y > 0 ? 5 : 0)))) * smoothstep(0, 60, K.x) * saturate(K.y / 90 + .35 * NefesNoise(float2(y * 3, S / 40)));
+	// Stiff folds across, as a sheet has that froze on the line; its hem hangs in the water.
+	return P + Side * y * w + float3(0, 0, 7 * NefesNoise(float2(S / 46 + y * .6, Seed * 5)) + 5 - 12 * pow(abs(y), 6)) - At;
+}
+float3 NefesFrost(float3 At, float4 Span, float Seed, out float3 N)
+{
+	const float S = lerp(Span.x, Span.y, At.x / 100), y = At.y / 50, F = NefesNoise(float2(S / 46 + y * .6, Seed * 5)), G = NefesNoise(float2((S + 5) / 46 + y * .6, Seed * 5));
+	N = normalize(float3((F - G) * 3.2, .12 * y, 1));
+	const float Weave = NefesNoise(float2(S / 4, y * 3)) * .5 + NefesNoise(float2(S / 30, y * 26)) * .5, Fern = smoothstep(.55, .62, NefesNoise(float2(S / 17 + 3 * NefesNoise(float2(S / 9, y * 9)), y * 7)));
+	float3 c = lerp(float3(.50, .64, .80), float3(.82, .88, .93), smoothstep(.38, .52, F + .14 * Weave)); c = lerp(c, float3(.93, .96, .98), Fern * .7);
+	return lerp(c, float3(.30, .48, .62), smoothstep(.90, .97, abs(y) + .05 * Weave));
+}

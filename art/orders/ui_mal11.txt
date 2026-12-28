@@ -1,0 +1,21 @@
+refs: raw/ui_mal1.png
+A sheet of 16 separate small pictures for the interface of a calm city-building and crafting game, in a strict grid of 4 columns and 4 rows, 1024x1024 square. names: 4 128 (the words in square brackets are names for you: write NO letters, numbers or labels anywhere in the picture).
+The ground of the whole sheet is one single, perfectly flat, pure magenta (#FF00FF), without paper texture, without gradient, without shadows, frames, lines or cells. Every picture stands alone in the middle of its own cell and fills about 70% of it, with wide empty magenta gaps on all sides; nothing touches or crosses into a neighbour's cell. No magenta, pink or violet light on the things themselves.
+One hand for all: thick gouache painting, warm, a little textured, few big shapes, clear light from the upper left, soft painted edge, a slightly darker rim in the object's own colour that keeps it readable on cream paper as well as on dark wood; strong silhouette, one clear thing for each cell, readable when it is only 40 pixels wide. Not a photograph, not 3D plastic, no black outline, no cast shadow, no sparkles. An original design, not from any known film, series or game.
+Paint in exactly the same hand, paint, light and size of things as the attached sheet. The cells, row by row from the left:
+[mal_sabir_tursusu] a big glass jar of colourful pickles, yellow, red and green, cloth tied over the lid
+[mal_gunes_pestili] a rolled-up thin sheet of amber-brown fruit leather, half unrolled
+[mal_pirinc_yapragi] a stack of thin round translucent white rice sheets on a bamboo mat
+[mal_yayla_bozasi] a clay cup of thick cream-coloured malt drink with a wooden spoon standing upright in it
+[mal_dut_kagidi] a stack of cream-coloured handmade paper with fluffy edges
+[mal_bulut_kagidi] three sheets of white feather-light paper floating upwards, one above the other, a little feather in them
+[mal_isik_kagidi] a sheet of oiled golden translucent paper, rolled at both ends, light shining through
+[mal_kece] a thick folded piece of beige felt
+[mal_bulut_kecesi] a very fluffy, thick, white rolled-up felt
+[mal_fisilti_ipligi] a wooden spool with very fine silvery-white thread, the end floating in a curl
+[mal_altin_iplik] a wooden spool of shining golden thread
+[mal_ipek_tel] a coil of cream-gold silk string tied with a red knot
+[mal_yel_bezi] a length of cream-white light cloth waving in the wind
+[mal_ay_dokumasi] a hanging of silver-white cloth with a round moon woven into it, on a wooden rod
+[mal_soyleyen_tunc] a golden-bronze gong hanging in a small wooden frame
+[mal_gok_tuncu] a blue-grey bronze bell with golden bands and tiny stars

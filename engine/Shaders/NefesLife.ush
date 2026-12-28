@@ -1,0 +1,215 @@
+#pragma once
+// Buildings, people, animals and sparks. Lengths in cm. Models look to -X, stand on 0, Y is their left and right.
+
+void NefesTurn(inout float2 v, float a) { float s, c; sincos(a, s, c); v = float2(v.x * c - v.y * s, v.x * s + v.y * c); }
+float NefesLuck(float3 p) { p = frac(p * float3(.1031, .1130, .0937)); p += dot(p, p.yzx + 19.19); return frac((p.x + p.y) * p.z * 27.3); }
+
+// ---------------------------------------------------------------- the painted look
+/** The pictures on the models are the finished painting: under sun and sky together they come out as they were painted. Blacks keep a colour. */
+float3 NefesDye(float3 c)
+{
+	const float l = dot(c, float3(.3, .59, .11));
+	return max(0, lerp(l, c, 1.14)) * .66 + float3(.010, .007, .014) * (1 - l);
+}
+/** What the painting of each people leans to where the pictures of its models came out in one tone, and every house a little its own (Luck). Up: how much it looks to the sky. Folk: 0 Kor, 1 Akar, 2 Kaya, 3 Esin; lamps stay as they are. */
+float NefesLamp(float3 c);
+float3 NefesFolk(float3 c, float Up, float Folk, float Luck)
+{
+	if (Folk < -.5) return c;
+	const float l = dot(c, float3(.3, .59, .11)), Lamp = NefesLamp(c), Own = frac(Luck * 7.13), Warm = saturate((c.r - c.b) / (c.r + .02) * 1.6 - .5); float3 o = c;
+	if (Folk < .5) o = c * lerp(1, lerp(float3(.70, .62, .74), float3(1.10, 1.10, .96), Own), saturate((c.r - c.g * 2) * 8));      // roofs from wine to crimson
+	else if (Folk < 1.5)
+	{	// Akar: white snow, walls of old ice, cloth like deep water
+		const float Snow = saturate(Up * 3 - 1.2) * saturate(l * 5 - 1), Cloth = saturate((c.b - max(c.r, c.g) * 1.7) * 14);
+		o = lerp(lerp(l, c, .64) * lerp(float3(.72, .84, .94), float3(.90, .92, .96), Own), l * float3(1.42, 1.41, 1.44), Snow); o = lerp(o, l * float3(.30, .38, 1.35), Cloth);
+	}
+	else if (Folk < 2.5) o = c * lerp(1, lerp(float3(.86, .84, .86), float3(1.08, 1.07, 1.10), Own), Warm);      // earth of another pit
+	else if (Folk < 3.5)
+	{	// Esin: straw bleached by the wind, one roof in four saffron; wood of old honey
+		const float Roof = saturate(Up * 3 - .4) * saturate(l * 5 - 1.1);
+		const float3 Straw = lerp(lerp(l, c, .60) * float3(1.13, 1.13, 1.10), lerp(l, c, 1.05) * float3(1.0, .82, .62), smoothstep(.70, .78, Own));
+		o = lerp(c, lerp(lerp(l, c, .70) * float3(1.08, 1.10, 1.04), Straw, Roof), Warm);
+	}
+	return lerp(o, c, Lamp);
+}
+/** Light that no lamp gives: a warm edge when the sun is low, and the breath of the sky, which keeps the shade open; more of it under the moon. */
+float3 NefesEdge(float3 Dye, float3 N, float3 V)
+{
+	const float3 L = View.DirectionalLightDirection, S = View.DirectionalLightColor.rgb;
+	const float low = saturate(1 - L.z * 1.7) * saturate(S.r - S.b * .6), rim = pow(1 - saturate(dot(N, V)), 3);
+	return S * rim * (.05 + .5 * low) * saturate(dot(N, L) * .6 + .5) * (Dye + .08) + Dye * View.SkyLightColor.rgb * lerp(.40, 1.1, saturate(S.b - S.r));
+}
+/** Lamps and windows are painted in one pure amber (#FFC24A, tools/finish.py). Its hue finds them also where small pictures have mixed it with dark wood; copper and ochre walls are near, not in it. */
+float NefesLamp(float3 c) { return saturate((.105 - length(c / max(c.r, .001) - float3(1, .54, .07))) * 20) * saturate((c.r - .22) * 4); }
+/** Lamps go on one after another: `Lit` 0 to 1 is how many. From 2 on it means a house whose only light is the hearth: the whole gable at once, as bright as the fire, and what lies under it stays nearly dark (Life/NefesHouses.cpp). */
+float NefesLitRoom(float3 Local, float Luck, float Lit) { if (Lit > 1.5) return saturate((Lit - 2) * 1.2) * lerp(.07, 1, smoothstep(260, 290, Local.z)); return saturate((Lit * 1.12 - NefesLuck(floor(Local / 130 + 50) + Luck * 97)) * 9); }
+
+/** The light of all lamps at a place of the world (Life/NefesGlow.h writes the picture). Map: /Game/Paint/Isik. For everything on the land: glow += colour * NefesLamps(...). */
+float3 NefesLamps(Texture2D Map, SamplerState S, float3 World)
+{
+	float3 l = Map.SampleLevel(S, float2(World.y, -World.x) / 25600 + .5, 0).rgb;
+	return l * l * 4;
+}
+
+// ---------------------------------------------------------------- people
+/** Each corner hangs on up to four of 21 bones: UV 1 and 2 hold bone + share (tools/bind.py). Moves has a row for each moment of each movement and three points for each bone (Life/NefesMoves.cpp); Row: where in it, Was: where before, Into: how much of the new one. */
+float3x4 NefesHangs(Texture2D Moves, SamplerState S, float2 A, float2 B, float Rows, float Was, float Row, float Into)
+{
+	const float4 On = float4(A, B); float3x4 All = 0; float Sum = 0;
+	[loop] for (int i = 0; i < 4; ++i)
+	{
+		const float w = frac(On[i]); if (w < .01 || Rows < 1) continue;
+		const float u = floor(On[i]) * 3 + .5, v = (Row + .5) / Rows, b = (Was + .5) / Rows; float3x4 M;
+		[loop] for (int r = 0; r < 3; ++r) { float4 m = Moves.SampleLevel(S, float2((u + r) / 63, v), 0); if (Into < 1) m = lerp(Moves.SampleLevel(S, float2((u + r) / 63, b), 0), m, Into); M[r] = m; }
+		All += M * w; Sum += w;
+	}
+	return Sum > 0 ? All / Sum : float3x4(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0);
+}
+/** How far a corner goes. The model looks to -X and is in cm, the bones have x ahead, y left and metres. */
+float3 NefesBody(float3 P, float3x4 M) { const float3 q = mul(M, float4(float3(-P.x, P.y, P.z) / 100, 1)) * 100; return float3(-q.x, q.y, q.z) - P; }
+float3 NefesBodyUp(float3 N, float3x4 M) { const float3 q = mul((float3x3)M, float3(-N.x, N.y, N.z)); return normalize(float3(-q.x, q.y, q.z) + 1e-5); }
+
+// ---------------------------------------------------------------- animals
+/** Size: half length, half width, height in cm; Gait: 0 stiff, 1 four legs, 2 wings, 3 fish and seal, 4 newt, 5 crane on its legs. Pose 0 to 1: head to the grass, or the wings held still. */
+float3 NefesBeast(float3 p, float4 Size, float Phase, float Walk, float Pose, float T, float Luck)
+{
+	float3 q = float3(-p.x, p.y, p.z), o = q; float L = Size.x, W = Size.y, H = Size.z, t = T + Luck * 40, along = q.x / L; int g = int(Size.w + .5);
+	if (g == 1 || g == 4)
+	{
+		float hip = H * (g == 4 ? .5 : .45), leg = 1 - smoothstep(hip * .75, hip * 1.1, q.z), diag = (q.x < 0 ? -1 : 1) * (q.y < 0 ? -1 : 1);
+		float2 a = float2(q.x - sign(q.x) * L * .5, q.z - hip); NefesTurn(a, diag * sin(Phase) * .45 * Walk); q.x = lerp(q.x, a.x + sign(o.x) * L * .5, leg); q.z = lerp(q.z, a.y + hip, leg);
+		float head = smoothstep(.42, .75, along) * smoothstep(hip * .7, hip * 1.2, o.z); float2 h = float2(q.x - L * .5, q.z - H * .68);
+		NefesTurn(h, -(Pose * (.75 + .06 * sin(t * 3)) + .06 * sin(Phase * 2) * Walk + .05 * sin(t * .9)) * head); q.x = lerp(q.x, h.x + L * .5, head); q.z = lerp(q.z, h.y + H * .68, head);
+		q.y += head * sin(t * .5) * W * .22 * (1 - Walk) + smoothstep(-.7, -1.05, along) * sin(t * 1.9) * W * .35;
+		if (g == 4) q.y += sin(along * 3 - Phase) * W * .3 * Walk;
+		q.z += abs(sin(Phase)) * H * .025 * Walk + sin(t * 1.4) * H * .006 * (1 - leg);
+	}
+	if (g == 5)
+	{	// a crane: two legs side by side, and a neck that reaches down to the water
+		float hip = H * .4, leg = 1 - smoothstep(hip * .85, hip * 1.1, q.z), neck = smoothstep(.12, .4, along) * smoothstep(H * .5, H * .62, q.z);
+		float2 a = float2(q.x, q.z - hip); NefesTurn(a, (q.y < 0 ? -1 : 1) * sin(Phase) * .4 * Walk); q.x = lerp(q.x, a.x, leg); q.z = lerp(q.z, a.y + hip, leg);
+		float2 h = float2(q.x - L * .3, q.z - H * .58); NefesTurn(h, -(Pose * (1.7 + .12 * sin(t * 2.7)) + .12 * sin(Phase * 2) * Walk) * neck); q.x = lerp(q.x, h.x + L * .3, neck); q.z = lerp(q.z, h.y + H * .58, neck);
+	}
+	if (g == 2)
+	{
+		float r = abs(q.y) / W, wing = smoothstep(.12, 1, r), beat = sin(Phase - r * 1.1);
+		q.z += beat * wing * W * lerp(.42, .06, Pose) - Pose * wing * W * .1;
+		q.z -= sin(Phase - 1.4) * L * .05; q.z += smoothstep(-.4, -1.1, along) * sin(Phase * .7 - 1.6) * L * .1;
+	}
+	if (g == 3) { q.y += sin(along * 2.4 - Phase) * W * .3 * smoothstep(.5, -1, along) * Walk; q.z += (sin(along * 2 - Phase * .5) * H * .12) * Pose + smoothstep(.2, .9, along) * sin(t * .8) * H * .06 * (1 - Walk); }
+	q -= o; return float3(-q.x, q.y, q.z);
+}
+
+// ---------------------------------------------------------------- sparks: see FSpark in NefesSparks.h
+/** x: 0 to 1 of its life, y: seconds lived; -1 when there is nothing to see. */
+float2 NefesAge(float Born, float Life, float T) { float a = T - Born, l = abs(Life); if (Life < 0) a = frac(a / l) * l; return a < 0 || a > l ? -1 : float2(a / l, a); }
+float3 NefesUnpack(float c) { float r = floor(c / 65536), g = floor((c - r * 65536) / 256); return pow(float3(r, g, c - r * 65536 - g * 256) / 255, 2.2); }
+/** Kinds: 0 ember, 1 smoke, 2 petal, 3 leaf, 4 heart, 5 note, 6 star, 7 lamp light, 8 drop, 9 wish, 10 firefly, 11 flame, 12 coals. */
+float3 NefesSpark(float3 p, float2 a, float3 Go, float Fall, float From, float To, float Kind, float Seed)
+{
+	float s = frac(Seed * 7.77) * 6.28, size = lerp(From, To, Kind == 1 ? sqrt(a.x) : a.x), t = a.y;
+	float3 way = Go * (Kind == 1 || Kind == 6 || Kind == 0 ? (1 - exp(-t * 1.2)) / 1.2 : t) + float3(0, 0, -.5 * Fall * t * t);
+	float2 q = p.yz / 50; float turn = 0;
+	if (Kind == 11) return (ResolvedView.ViewRight * q.x * (Fall > 0 ? 1 : .8) + float3(0, 0, q.y + .9)) * size - p;       // it stands where it burns; Fall: a loose fire, with its foot on the ground
+	if (Kind == 12) return float3(q, 0) * size - p;       // they lie flat in their bowl
+	if (Kind == 1) { turn = s + t * .25 * (s > 3 ? 1 : -1); way.xy += float2(sin(t * .7 + s), cos(t * .6 + s)) * size * .22 * a.x; }
+	if (Kind == 0) way += float3(sin(t * 2.1 + s), cos(t * 1.7 + s * 2), 0) * 14 * a.x;
+	if (Kind == 2 || Kind == 3) { turn = s + t * 1.6; way.xy += float2(sin(t * 1.3 + s), cos(t * 1.1 + s * 3)) * 45; q.x *= .35 + .65 * abs(cos(t * 2.1 + s)); }
+	if (Kind == 4 || Kind == 5) { turn = .2 * sin(t * 3 + s); size *= smoothstep(0, .12, a.x); way.x += sin(t * 2 + s) * 8; }
+	if (Kind == 9) { size *= smoothstep(0, .3, t); way.z += 6 * sin(t * 2.2 + s); }
+	if (Kind == 10) way += float3(sin(t * .53 + s) + .4 * sin(t * 1.7 + s * 2), cos(t * .47 + s * 3) + .4 * cos(t * 1.9), .45 * sin(t * .8 + s * 5)) * 130;
+	NefesTurn(q, turn);
+	return way + (ResolvedView.ViewRight * q.x + ResolvedView.ViewUp * q.y) * size - p;
+}
+/** Colour already times cover; cover 0 only adds light. */
+float4 NefesSparkDye(float2 q, float2 a, float Kind, float3 Dye, float Seed, float Night, float3 Day)
+{
+	q.y = -q.y; float r = length(q), s = frac(Seed * 7.77) * 6.28;
+	if (a.x < 0) return 0;
+	if (Kind == 11)
+	{	// tongues that lick upwards, laid on in three flat washes: rim, body, heart
+		float h = q.y * .5 + .5, t = a.y * 1.9;
+		if (Dye.b < .5)
+		{	// a loose fire: three tongues out of one bed, no hard edge at the ground
+			float d = -1; t = a.y;
+			for (int i = 0; i < 3; ++i)
+			{
+				float k = s * 3.7 + i * 2.3, u = h / ((.38 + .62 * NefesNoise(float2(k, t * .55 + i * 7))) * (i == 1 ? 1.15 : .9)), v = saturate(1 - u);
+				float x = q.x - (i - 1) * .46 - .16 * sin(k * 5) - (NefesNoise(float2(k * 3, h * 1.9 - t * 1.1)) - .5) * .75 * u * saturate(h * 3);
+				d = max(d, v > 0 ? .40 * pow(v, .85) * (.62 + .55 * saturate(1 - u * 1.6)) - abs(x) : -1);
+			}
+			float c = smoothstep(0, .035, d) * smoothstep(.02, .26, h - .12 * q.x * q.x + .10 * NefesNoise(float2(q.x * 4 + s, t)));
+			float3 hot = lerp(lerp(float3(.78, .10, .015), float3(1, .33, .035), smoothstep(.035, .085, d)), float3(1, .70, .20), smoothstep(.13, .20, d - .16 * h));
+			return float4(hot * 1.35 * c, c * .9);
+		}
+		float x = q.x + (NefesNoise(float2(s * 9, h * 2.2 - t)) - .5) * 1.1 * h;
+		float w = .60 * sqrt(saturate(h * 5)) * pow(saturate(1 - h), .75) * (.45 + 1.1 * NefesNoise(float2(x * 3.4 + s * 5, h * 2.6 - t * 1.5)));
+		float d = w - abs(x), c = smoothstep(0, .05, d);
+		float3 dye = lerp(lerp(float3(.95, .13, .02), float3(1, .36, .04), smoothstep(.07, .11, d)), float3(1, .74, .24), smoothstep(.19, .23, d));
+		return float4(dye * 1.5 * c, c * .8);
+	}
+	if (Kind == 12)
+	{	// they cover what is under them: light that is only added is lost by day, above all in the snow
+		float n = NefesNoise(q * 2.6 + s * 9), lump = smoothstep(.30, .62, NefesNoise(q * 6.5 + s * 5) - .30 * saturate(1 - Dye.r) * step(.1, Dye.r)), c = smoothstep(1, .84, r + (n - .5) * .5), breath = .78 + .22 * sin(a.y * 1.3 + n * 9);
+		float3 hot = lerp(float3(.07, .022, .016), lerp(float3(.95, .13, .02), float3(1, .50, .10), lump * breath) * 1.6 * breath, .25 + .75 * lump), ash = lerp(float3(.035, .032, .032), float3(.19, .18, .175), lump * .8 + n * .3) * (Day + .03 + Night * float3(.05, .06, .10));
+		return float4(lerp(ash, hot * lerp(.8, 1, Dye.r), smoothstep(0, .4, Dye.r)) * c, c);      // Dye: 0 ash, .5 embers, most of them dark already, 1 fresh wood on it
+	}
+	if (Kind == 0) { float d = saturate(1 - r); return float4(Dye * (d * d * 1.2 + pow(d, 6) * 5) * smoothstep(1, .6, a.x) * smoothstep(0, .04, a.x), 0); }
+	if (Kind == 1) { float n = NefesNoise(q * 2.1 + s * 9) * .55 + NefesNoise(q * 4.7 - s * 5) * .3, c = saturate((1 - r) * 1.5 - (1 - n) * (.55 + .55 * a.x)) * smoothstep(0, .12, a.x) * smoothstep(1, .35, a.x) * lerp(.6, .48, Night); return float4(Dye * (Day * 1.2 + .03 + Night * (float3(.18, .20, .25) + float3(.60, .22, .05) * exp(-14 * a.x))) * (.85 + .3 * q.y) * c, c); }      // at night the moon is on it and the fire below lights the first metre, or it is as dark as the land behind
+	if (Kind == 2 || Kind == 3) { float w = Kind == 2 ? .62 : .42, c = saturate((1 - length(float2(q.x / (w * (1.05 - .5 * q.y * (Kind == 2 ? 1 : 0))), q.y)) ) * 9) * smoothstep(0, .06, a.x) * smoothstep(1, .85, a.x); float vein = Kind == 3 ? 1 - .35 * smoothstep(.06, .0, abs(q.x)) : .85 + .3 * q.y; return float4(Dye * Day * vein * c, c); }
+	if (Kind == 4)
+	{
+		float2 h = float2(abs(q.x) * .68, q.y * .62 + .56); float2 u = h - float2(0, 1), v = h - .5 * max(h.x + h.y, 0);
+		float d = h.x + h.y > 1 ? length(h - float2(.25, .75)) - .3536 : sqrt(min(dot(u, u), dot(v, v))) * sign(h.x - h.y), c = saturate(-d * 14) * smoothstep(1, .7, a.x);
+		return float4(Dye * (.8 + .35 * q.y) * c, c);
+	}
+	if (Kind == 5) { float head = length((q - float2(-.3, -.55)) * float2(1, 1.35)) - .3, stem = max(abs(q.x + .04) - .055, abs(q.y - .1) - .65), flag = max(abs(q.y - .68 + (q.x + .04) * .55) - .13, abs(q.x - .22) - .28); float c = saturate(-min(head, min(stem, flag)) * 16) * smoothstep(1, .7, a.x); return float4(Dye * c, c); }
+	if (Kind == 6) { float ray = pow(saturate(1 - abs(q.x) * 9 * (abs(q.y) + .12)), 3) * saturate(1 - abs(q.y)) + pow(saturate(1 - abs(q.y) * 9 * (abs(q.x) + .12)), 3) * saturate(1 - abs(q.x)); return float4(Dye * (ray * 2.6 + pow(saturate(1 - r), 4) * 2) * smoothstep(1, .5, a.x) * smoothstep(0, .1, a.x), 0); }
+	if (Kind == 7) { float d = saturate(1 - r); return float4(Dye * (d * d * d * .55) * Night, 0); }
+	if (Kind == 8) { float c = saturate((.5 - length(q * float2(1.6, 1) )) * 8) * smoothstep(1, .8, a.x); return float4(Dye * Day * 1.4 * c, c * .8); }
+	if (Kind == 9)
+	{	// a small paper slip with a star, for somebody who wishes for something
+		float2 b = abs(q - float2(0, .12)) - float2(.55, .5); float box = length(max(b, 0)) + min(max(b.x, b.y), 0) - .22, tip = max(abs(q.x) - (q.y + .95) * .5, q.y + .45); float d = min(box, tip), c = saturate(-d * 18);
+		float2 k = q - float2(0, .12); float an = atan2(k.x, k.y), star = length(k) * (1 + .38 * cos(an * 5)*-1) - .42; return float4(lerp(lerp(float3(.93, .84, .66), float3(.42, .22, .09), saturate(d * 16 + 1.9)), Dye, saturate(-star * 16)) * c, c);
+	}
+	float on = pow(saturate(sin(a.y * .9 + s) * .5 + .5 + .3 * sin(a.y * 2.3 + s * 3)), 3), d = saturate(1 - r); return float4(Dye * (d * d * .8 + pow(d, 8) * 7) * on * Night, 0);
+}
+
+// ---------------------------------------------------------------- things made by hand, flags, strings
+/** Hang: 0 stands; 1 swings from its top (0 is where it hangs, it reaches down); 2 a kite that flutters on its string; 3 cloth; 4 the wings of a bird. */
+float3 NefesHang(float3 p, float Hang, float T, float Luck)
+{
+	float t = T + Luck * 50; float3 q = p;
+	if (Hang > .5 && Hang < 1.5) { NefesTurn(q.xz, .12 * sin(t * 1.9) * (1 + .5 * sin(t * .37))); NefesTurn(q.yz, .08 * sin(t * 1.3 + 1)); }
+	else if (Hang > 1.5 && Hang < 2.5) q += float3(sin(t * 2.6 - p.z * .03), cos(t * 2.1 - p.z * .025), 0) * max(0, -p.z) * .16;
+	else if (Hang > 3.5) q.z += abs(p.y) * (.15 + .5 * sin(t * 7.5) * saturate(sin(t * .9) + .8));
+	else if (Hang > 2.5) q.y += sin(t * 3 + p.x * .05) * max(0, -p.x) * .12;
+	return q - p;
+}
+
+// ---------------------------------------------------------------- what the hand shows on the ground
+/** Soft light on the ground. Light.r: how bright, half at an edge; Light.g: light that falls out of a door; Light.b: snow, which takes the colour like paint, as nothing gets brighter than it is. Uv in tiles. */
+float4 NefesMark(float2 Uv, float3 Light, float3 Dye, float T, float In)
+{
+	// The edge wavers a little, as grass does.
+	const float2 p = Uv * 2.6; const float n = sin(p.x + 1.3 * sin(p.y * .7 + T * .5)) * sin(p.y * 1.2 + 1.1 * sin(p.x * .8 - T * .4));
+	const float v = saturate(Light.r * (1 + n * .16)), body = smoothstep(.16, .62, v), rim = smoothstep(.20, .46, v) * smoothstep(.86, .50, v), door = Light.g * (1.1 + n * .1);
+	const float c = body * .20 + rim * .34;
+	return float4(Dye * c * (1 + Light.b * .5) + float3(1, .66, .27) * door * .8, c * lerp(.55, 1.7, Light.b) + door * .4) * In;
+}
+/** The picture with its lines (material Line). On a plane 1/z changes evenly over the screen, so its two neighbours give each point the way its plane faces: where they disagree there is an edge, however slanted it is seen. */
+float3 NefesDrawn(float3 C, float2 At)
+{
+	const float2 Px = View.ViewSizeAndInvSize.zw, Lens = float2(1 / View.ViewToClip[0][0], -1 / View.ViewToClip[1][1]), Ray = (At * 2 - 1) * Lens;
+	const float Z = LookupDeviceZ(ViewportUVToBufferUV(At)), Far = ConvertFromDeviceZ(Z);
+	#define SIDE(x, y) (LookupDeviceZ(ViewportUVToBufferUV(At + Px * float2(x, y))) / Z - 1)
+	const float2 On = float2(SIDE(1, 0), SIDE(0, 1)) / (2 * Px * Lens), Back = -float2(SIDE(-1, 0), SIDE(0, -1)) / (2 * Px * Lens);
+	#undef SIDE
+	const float2 Flat = lerp(On, Back, step(abs(Back), abs(On)));
+	#define FACE(a, b) normalize(float3(a, b, 1 - (a) * Ray.x - (b) * Ray.y))
+	const float Fold = 1 - min(dot(FACE(On.x, Flat.y), FACE(Back.x, Flat.y)), dot(FACE(Flat.x, On.y), FACE(Flat.x, Back.y)));
+	#undef FACE
+	const float2 Out = (Back - On) * sign(Lens);                            // how far this point stands before its neighbours, in its own widths
+	const float Rim = smoothstep(8, 20, max(Out.x, Out.y)), Behind = smoothstep(6, 12, max(-Out.x, -Out.y));      // what lies behind has no line, else it would be double
+	return C * lerp(1, .18 + .34 * C / max(max(C.r, C.g), max(C.b, .001)), max(Rim, .75 * smoothstep(.22, .6, Fold) * (1 - Behind)) * saturate(1.3 - Far / 14000));
+}

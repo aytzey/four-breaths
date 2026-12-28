@@ -1,0 +1,18 @@
+refs: raw/ui_mal1.png
+A sheet of 13 separate small pictures for the interface of a calm city-building and crafting game, in a strict grid of 4 columns and 4 rows, 1024x1024 square. names: 4 128 (the words in square brackets are names for you: write NO letters, numbers or labels anywhere in the picture).
+The ground of the whole sheet is one single, perfectly flat, pure magenta (#FF00FF), without paper texture, without gradient, without shadows, frames, lines or cells. Every picture stands alone in the middle of its own cell and fills about 70% of it, with wide empty magenta gaps on all sides; nothing touches or crosses into a neighbour's cell. No magenta, pink or violet light on the things themselves.
+One hand for all: thick gouache painting, warm, a little textured, few big shapes, clear light from the upper left, soft painted edge, a slightly darker rim in the object's own colour that keeps it readable on cream paper as well as on dark wood; strong silhouette, one clear thing for each cell, readable when it is only 40 pixels wide. Not a photograph, not 3D plastic, no black outline, no cast shadow, no sparkles. An original design, not from any known film, series or game.
+The last three cells of the last row stay empty magenta. Paint in exactly the same hand, paint, light and size of things as the attached sheet. The cells, row by row from the left:
+[mal_bal] an open clay honey pot, golden honey running thickly over its rim
+[mal_bambu] three short thick pieces of green bamboo cane tied together
+[mal_ipek] a shining twisted hank of pale rose-white silk thread
+[mal_kehribar] a polished, glowing orange-gold piece of amber with a tiny leaf inside
+[mal_gok_demiri] a fist-sized dark blue-grey meteorite with hollows, with silvery metal showing at a cut face
+[mal_safran] a small heap of deep orange-red saffron threads beside one purple crocus blossom
+[mal_altin] three thin square leaves of shining gold laid fan-wise on dark paper
+[mal_ay_tasi] a smooth oval milky-white moonstone with a soft blue glow inside
+[mal_corek] two round golden-brown braided buns with sesame on a small wooden board, a thick curl of steam
+[mal_kandil] a small clay oil lamp with a warm golden flame
+[mal_surup] a squat brown glass bottle with a cork, a paper label with a green fir twig, a wooden spoon with amber syrup
+[mal_firildak] a child's toy pinwheel on a stick, four broad blades in turquoise, saffron, coral and cream
+[mal_sandal] a small wooden rowing boat with an indigo stripe and two crossed oars, side view

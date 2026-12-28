@@ -1,0 +1,12 @@
+.wt/
+art/raw
+build/
+dist
+engine/Binaries/
+engine/Build/
+engine/Content/
+engine/DerivedDataCache/
+engine/Intermediate/
+engine/Saved/
+__pycache__/
+*.blend1

@@ -1,0 +1,10 @@
+[
+{"do": "new", "seed": 7, "winter": true, "landing": 0, "wait": 3},
+{"do": "save", "name": "probe"},
+{"do": "place", "def": "ocak", "x": 60, "y": 60},
+{"do": "run", "days": 1.4},
+{"do": "load", "name": "probe", "wait": 2},
+{"do": "hour", "hour": 10, "wait": 1},
+{"do": "camera", "x": 64, "y": 64, "far": 40, "pitch": 30, "wait": 2},
+{"do": "shot", "name": "kis"}
+]

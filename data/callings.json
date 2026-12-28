@@ -1,0 +1,14 @@
+[
+{"id": "sicak_eller", "name": "Warm Hands", "folk": "kor", "shape": "spot", "bond": 12, "rest": 45, "reach": 3, "length": 16, "note": "Snow gives way, and so do people.", "how": "Hold the button and move the warmth where it is wanted."},
+{"id": "tutustur", "name": "Kindle", "folk": "kor", "shape": "line", "bond": 34, "rest": 90, "reach": 2, "length": 28, "note": "One spark for the whole street.", "how": "Draw a line past lamps, hearths and kilns."},
+{"id": "kor_yagmuru", "name": "Ember Rain", "folk": "kor", "shape": "spot", "bond": 58, "rest": 180, "reach": 9, "length": 1, "note": "Slow sparks. Nobody goes to bed on time.", "how": "Press over a quarter at dusk."},
+{"id": "su_cek", "name": "Draw Water", "folk": "akar", "shape": "carry", "bond": 12, "rest": 45, "reach": 2, "length": 30, "note": "It comes along if you don't pull.", "how": "Begin on water and lead it past fields, gardens or baths."},
+{"id": "durgun_su", "name": "Still Water", "folk": "akar", "shape": "line", "bond": 34, "rest": 120, "reach": 1, "length": 18, "note": "A path until noon. After that, a swim.", "how": "Draw across the water."},
+{"id": "kucuk_pinar", "name": "Small Spring", "folk": "akar", "shape": "spot", "bond": 58, "rest": 180, "reach": 1, "length": 1, "note": "It was down there all along.", "how": "Press on open ground. It stays.", "cost": {"tuz": 2}},
+{"id": "tas_kaldir", "name": "Walk Stone", "folk": "kaya", "shape": "carry", "bond": 12, "rest": 45, "reach": 2, "length": 24, "note": "Ask the stone where it would rather lie.", "how": "Press on a boulder and lead it to its new place."},
+{"id": "yerlestir", "name": "Settle", "folk": "kaya", "shape": "line", "bond": 34, "rest": 90, "reach": 2, "length": 16, "note": "The ground is only sitting down properly.", "how": "Draw from the height you want. The rest follows."},
+{"id": "adim_tasi", "name": "Stepping Slabs", "folk": "kaya", "shape": "line", "bond": 58, "rest": 120, "reach": 1, "length": 28, "note": "The road was in there. You only called it up.", "how": "Draw, and slabs turn over and lie as a stone path."},
+{"id": "taze_esinti", "name": "Fresh Breeze", "folk": "esin", "shape": "line", "bond": 12, "rest": 45, "reach": 4, "length": 30, "note": "Hold on to your hat. Or don't.", "how": "Draw the way the wind should go."},
+{"id": "tohum_tasi", "name": "Carry Seeds", "folk": "esin", "shape": "carry", "bond": 34, "rest": 90, "reach": 3, "length": 26, "note": "They were waiting for a lift.", "how": "Begin at a tree or a flower. End where one is missing."},
+{"id": "uzak_islik", "name": "Far Whistle", "folk": "esin", "shape": "spot", "bond": 58, "rest": 180, "reach": 2, "length": 1, "note": "Somebody out there will turn around.", "how": "Press on the shore or a cliff."}
+]

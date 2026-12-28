@@ -1,0 +1,6 @@
+refs: raw/target-vale.png
+One single painting of ONE ANIMAL on a plain, even, light grey background (#c8c8c8), nothing else in the picture, no ground plane, no shadow on the ground, no people, no text, no emblem.
+It will be turned into a real 3D model for the city-building game in the attached picture: same world, same palette, same painting: the look of an old hand-painted travel scroll through a mythical ancient Asia, watercolour and gouache washes, restrained natural colours, fine darker contours in the colour of the thing itself, no thick black outline. Believable, dignified proportions; NOT a toy, NOT cute, NOT glossy, NOT a photograph. A solid, closed body; ears, fins and tail have real thickness; no fur strands, no whiskers.
+Light: soft, even, frontal, very weak shadows, no rim light, no coloured light, no mist.
+The whole object is in the picture with a margin, filling 85% of it.  No ground, no soil, no plinth under it. It is:
+a slim old-world house cat walking slowly on four legs, seen from the side and a little from the front, legs clearly apart, tail raised in a gentle curve and as thick as a finger; short fur, cream-white with three quiet patches in greyed ginger and dark brown on back, head and tail; believable proportions, long body, small head. A calm face with half-closed eyes, mouth closed. NOT a plush toy, NO big head, NO smile.

@@ -1,0 +1,4 @@
+refs: raw/target-kaya.png
+A flat game texture, 1024x1024 square, filling the whole picture edge to edge, for the cliffs of the 3D game in the attached picture (same world and the same painting as in the attached picture: watercolour and gouache washes on paper, a restrained, slightly greyed natural palette, soft edges, a light grain of the paper, no gloss, no small speckled noise, no black outlines).
+Seen exactly from the front, orthographic, no perspective, no sky, no ground, no single object that catches the eye, the same density from edge to edge, repeating without a visible seam to the left, right, top and bottom. Clear, calm shapes in two soft steps: light rock and one cool violet-grey wash for its shade, never black. No text, no people, no buildings, no border, no vignette.
+The square shows about 10 by 10 metres of: a grey mountain rock face: large upright faces of warm grey stone with cool grey clefts, a little olive green on small ledges.

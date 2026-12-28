@@ -1,0 +1,90 @@
+#pragma once
+// What lies on the workbench: a small solid for each of the nine forms, found with a short march, lit like the painted things around it. x right, y up, z to the player; it stands on y = 0 and is about as wide as 2.
+float2 MTurn(float2 p, float a) { float s = sin(a), c = cos(a); return float2(p.x * c - p.y * s, p.x * s + p.y * c); }
+float MNoise3(float3 p) { return (NefesNoise(p.xy + p.z * .7) + NefesNoise(p.yz * 1.1 + 17 + p.x * .6) + NefesNoise(p.zx * .9 + 41)) / 3; }
+float MBox(float3 p, float3 b, float r) { float3 q = abs(p) - b + r; return length(max(q, 0)) + min(max(q.x, max(q.y, q.z)), 0) - r; }
+float MEgg(float3 p, float3 r) { float k = length(p / r); return (k - 1) * min(r.x, min(r.y, r.z)); }
+float MChunk(float3 p, float s, float a, float b)
+{
+	p.xz = MTurn(p.xz, a); p.xy = MTurn(p.xy, b);
+	float3 q = abs(p);
+	return max(MBox(p, float3(.46, .34, .40) * s, .05), (q.x * .8 + q.y + q.z * .7 - .74 * s) * .62);
+}
+float MForm(float3 p, int f, float hard)
+{
+	if (f == 0) return min(MChunk(p - float3(-.30, .32, .06), 1.05, .5, .25), min(MChunk(p - float3(.46, .25, -.12), .82, 1.9, -.3), MChunk(p - float3(.20, .17, .52), .55, 2.7, .5)));
+	if (f == 1) { float r = length(p.xz * float2(.92, 1.05)); return max((p.y - .66 * exp(-r * r * 2.3) + .10 * smoothstep(.6, 1.05, r)) * .62, -p.y - .01); }
+	if (f == 2) return MEgg(p - float3(0, .36, 0), float3(.80, .44, .72)) + .035 * sin(p.x * 4.2 + 1) * sin(p.z * 3.7 + p.y * 3) - .06 * exp(-dot(p.xz - float2(.1, .2), p.xz - float2(.1, .2)) * 18) * -1;
+	if (f == 3) { float a = atan2(p.z, p.x), r = length(p.xz) / (.86 + .07 * sin(a * 2 + .6) + .05 * sin(a * 3 + 2)); float2 q = float2(r - .92, abs(p.y) - .02); return (length(max(q, 0)) + min(max(q.x, q.y), 0) - .08) * .8; }
+	if (f == 4)
+	{
+		p.y -= .30; float x = p.x, w = .20 + .30 * x * x, a = atan2(p.z, p.y);
+		float d = length(p.yz * float2(1.15, .9)) - w - .026 * sin(a * 13 + x * 5 + sin(x * 9)) - .015 * sin(a * 29 - x * 7);
+		return min(max(d, abs(x) - .92 + .05 * sin(a * 9)) * .6, length(float2(length(p.yz) - .235, x)) - .045);
+	}
+	if (f == 5)
+	{
+		float3 q = p - float3(0, .56, 0), n = normalize(q); float3 w = abs(n + .35 * sin(n.yzx * 3));
+		float s = w.x > w.y && w.x > w.z ? n.y * 1.0 + n.z * .4 : w.y > w.z ? n.z * 1.0 + n.x * .5 : n.x * 1.0 - n.y * .4;
+		float ball = (length(q) - .56 - .032 * abs(sin(s * 17))) * .72;
+		float3 t = p - float3(.62, .045, .30); float tail = length(float2(length(t.xz) - .34, t.y)) - .035; return min(ball, max(tail, -t.x - .1));
+	}
+	if (f == 6)
+	{
+		float d = 9;
+		[unroll] for (int i = 0; i < 3; ++i) { float3 q = p - float3(.05 * i - .06, .06 + .085 * i, .04 - .05 * i); q.xz = MTurn(q.xz, .22 * i - .2); q.y -= (.10 + .06 * i) * q.x * q.x + .03 * sin(q.z * 5 + i); d = min(d, MBox(q, float3(.80, .022, .56), .02)); }
+		return d * .75;
+	}
+	if (f == 7)
+	{
+		p /= 1.18; float y = p.y, r = length(p.xz), prof = .30 + .27 * sin(saturate((y - .02) / .80) * 3.0) - .02 + .10 * smoothstep(.86, 1.06, y);
+		float d = max(max(r - prof, y - 1.08), -y);
+		return max(d, -(max(r - prof + .07, .62 - y))) * .78;
+	}
+	return min(MBox(float3(MTurn(p.xz, .4), p.y - .27).xzy, float3(.74, .26, .44), .16), 9) + .05 * (MNoise3(p * 3.1) - .5);
+}
+float MSolid(float3 p, float a, float b, float k, float hard)
+{
+	if (k <= .001) return MForm(p, int(a + .5), hard);
+	if (k >= .999) return MForm(p, int(b + .5), hard);
+	return lerp(MForm(p, int(a + .5), hard), MForm(p, int(b + .5), hard), k) - .10 * k * (1 - k);
+}
+/** Colours of heat, from dark red to gold. */
+float3 MGlow(float h) { return lerp(lerp(float3(.30, .02, .005), float3(.95, .20, .02), smoothstep(.2, .6, h)), float3(1.0, .60, .13), smoothstep(.55, 1, h)); }
+float4 NefesMatter(float2 uv, float3 dye, float a, float b, float k, float gloss, float heat, float hard, float wet, float crack, float time)
+{
+	float2 s = (uv * 2 - 1) * 1.28; s.y = -s.y;
+	// The player looks down on the bench.
+	float3 fwd = normalize(float3(0, -.78, -.86)), up = normalize(float3(0, .86, -.78)), eye = float3(0, .34, 0) - fwd * 3 + float3(s.x, 0, 0) + up * s.y;
+	float t = 1.3, d = 1; float3 p = eye;
+	[loop] for (int i = 0; i < 44; ++i) { p = eye + fwd * t; d = MSolid(p, a, b, k, hard); if (d < .004 || t > 4.6) break; t += d * .9; }
+	const float3 lamp = normalize(float3(-.55, .80, .42));
+	if (d > .02)
+	{
+		// Beside it: its shadow on the slate, and its light when it is hot.
+		float g = -eye.y / fwd.y; float3 q = eye + fwd * g; if (length(q.xz) > 1.5) return 0;
+		float near = MSolid(q + float3(0, .03, 0), a, b, k, hard), cast_ = MSolid(q + lamp * .30, a, b, k, hard);
+		float shade = saturate(.62 * exp(-max(near, 0) * 7) + .5 * smoothstep(.16, -.05, cast_)) * smoothstep(1.35, 1.0, length(q.xz));
+		float warm = smoothstep(.35, 1, heat) * exp(-max(near, 0) * 3.2) * smoothstep(1.35, .9, length(q.xz)); return float4(lerp(float3(.015, .01, .008), float3(1.2, .42, .10), warm), saturate(max(shade, warm * .75)));
+	}
+	const float2 e = float2(1, -1) * .012;
+	float3 n = normalize(e.xyy * MSolid(p + e.xyy, a, b, k, hard) + e.yyx * MSolid(p + e.yyx, a, b, k, hard) + e.yxy * MSolid(p + e.yxy, a, b, k, hard) + e.xxx * MSolid(p + e.xxx, a, b, k, hard));
+	float form = k > .5 ? b : a, grain = abs(form - 1) < .5 ? 1 : 0, liquid = abs(form - 3) < .5 ? 1 : 0;
+	float brush = MNoise3(p * float3(5, 9, 5)), fine = MNoise3(p * 38);
+	n = normalize(n + (brush - .5) * .35 * (1 - gloss) + (fine - .5) * grain * 1.1 + liquid * .10 * float3(sin(p.x * 11 + time * 1.3), 0, cos(p.z * 13 + time)));
+	float key = dot(n, lamp), light = smoothstep(-.35, .95, key), sky = .5 + .5 * n.y, rim = pow(1 - saturate(dot(n, -fwd)), 3);
+	float ao = saturate(.45 + 1.6 * MSolid(p + n * .16, a, b, k, hard) / .16 * .55);
+	float3 base = dye * (.80 + .40 * brush) * lerp(1, .72 + .56 * fine, grain) * (1 - .28 * wet);
+	float3 c = base * (float3(1.30, 1.08, .82) * light * 1.35 + float3(.32, .38, .52) * sky * .55) * ao + base * rim * .35;
+	c = lerp(c, c * float3(.62, .74, .84) + dye * .10, liquid * .8);
+	// Shine: a broad one for polish, a sharp one for wet, glass and metal.
+	float3 h = normalize(lamp - fwd); float hi = saturate(dot(n, h)), shine = saturate(gloss + wet * .5 + liquid * .5);
+	c += float3(1, .93, .80) * (pow(hi, lerp(10, 130, shine)) * shine * 1.5 + pow(hi, 7) * shine * .22) + float3(.65, .80, 1) * rim * shine * .45;
+	// Cracks are dark, and in hot matter they are what glows most.
+	float vein = smoothstep(.055, .0, abs(MNoise3(p * 4.6 + 9) - .5)) * crack; c *= 1 - .75 * vein;
+	c = 1 - exp(-c * 1.22);
+	// Hot matter glows from inside: brightest where it faces the eye, with a darker skin that cools in patches.
+	float face = saturate(dot(n, -fwd)), patch_ = smoothstep(.40, .62, MNoise3(p * 3.4 + float3(0, time * .05, 0))), hot = smoothstep(.22, .55, heat);
+	float3 glow = MGlow(saturate(heat * (.62 + .5 * face) - .34 * patch_)) * (.62 + .5 * face); c = lerp(c, glow + c * .22 + float3(1, .75, .4) * pow(hi, 24) * shine * .5, hot) + MGlow(1) * vein * heat;
+	return float4(c, liquid > .5 ? .94 : 1);
+}

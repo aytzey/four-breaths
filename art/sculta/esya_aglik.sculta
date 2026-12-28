@@ -1,0 +1,15 @@
+# The middle of a fishing shore: two charred posts, one bar, the net gathered over it with sinker stones, split fish beside it, a basket of fish at its foot. Its front looks to -Y.
+_px = 1.36
+wood = union([cone(0.135, 0.115, 2.5, segs=8, at=(s*_px,0,0.95)) for s in [-1,1]]) | mat("wood", color=(0.16,0.12,0.10))
+wood_bar = cyl(0.075, 3.35, segs=7, axis=x, at=(0,-0.02,2.02)) | mat("wood", color=(0.16,0.12,0.10))
+rope = union([cyl(0.165, 0.27, segs=8, at=(s*_px,-0.01,2.02)) for s in [-1,1]]) | mat("rope", color=(0.62,0.50,0.32))
+stone_feet = union([icosphere(0.25, subdiv=0) | scale(1.05,0.9,0.72) | move(s*_px + 0.16*s, 0.13*k, 0.06) for (s,k) in [(-1,-1),(-1,1),(1,-1),(1,1)]]) | mat("stone", color=(0.3,0.3,0.32))
+# Ridge, valley, ridge ... where the painted net has them.
+def f_(i,r)=-0.13*cos(pi*i)*(0.4+0.6*r)
+net = sheet([[(-1.16 + 1.42*u*(1-0.10*r) + 0.071*r, f_(i,r) - 0.02, 2.11 - 1.20*r - 0.16*r*sin(pi*u)) for (i,u) in [(0,0),(1,0.206),(2,0.356),(3,0.511),(4,0.667),(5,0.822),(6,1)]] for r in [0,0.33,0.68,1]], t=0.05) | mat("net", color=(0.24,0.18,0.12))
+net_over = cyl(0.11, 1.40, segs=8, axis=x, at=(-0.45,-0.02,2.04)) | mat("net", color=(0.24,0.18,0.12))
+stone_sinkers = union([cyl(0.088, 0.075, segs=7, axis=y, at=(-1.04+0.198*i, -0.02, 0.86-0.16*sin(pi*(0.5+i)/7.0))) for i in range(7)]) | mat("stone", color=(0.3,0.3,0.32))
+split = union([extrude2d([(0.02,0.0),(0.072,-0.16),(0.080,-0.30),(0.05,-0.47),(0.062,-0.60),(0,-0.55),(-0.062,-0.60),(-0.05,-0.47),(-0.080,-0.30),(-0.072,-0.16),(-0.02,0.0)], -0.02, 0.02) | rot(90,0,0) | move(0.38+0.185*i, -0.02, 1.90) for i in range(5)]) | mat("split", color=(0.72,0.48,0.40))
+rope_loops = union([box(0.03, 0.17, 0.20, at=(0.38+0.185*i, -0.02, 2.0)) for i in range(5)]) | mat("rope", color=(0.62,0.50,0.32))
+weave = revolve([(0,0.0),(0.36,0.0),(0.47,0.30),(0.42,0.30),(0.40,0.20),(0,0.20)], segs=11) | move(0.62,-0.62,0) | mat("weave", color=(0.66,0.50,0.28))
+fish = revolve([(0,0.17),(0.41,0.17),(0.40,0.25),(0.22,0.33),(0,0.35)], segs=11) | move(0.62,-0.62,0) | mat("fish", color=(0.6,0.64,0.68))

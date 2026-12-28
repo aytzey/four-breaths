@@ -1,0 +1,3 @@
+refs: raw/target-kaya.png raw/target-esin.png
+Clouds for the sky of the game in the attached pictures, 1536x1024 landscape, painted with watercolour and gouache on paper. White and light grey clouds on a perfectly even, plain, pure BLACK (#000000) background, so that brightness can be used as transparency.
+Calm, long, flat cloud banks as in an East Asian landscape painting: drawn out horizontally, with a few soft billowing heads, wet dissolving undersides and ends, a slight dry-brush grain; two or three larger banks in the lower half, a few thin drawn-out streaks above, much empty black between them. The clouds do not touch the left, right, top or bottom border of the picture. No sun, no colour, no birds, no land, no text.

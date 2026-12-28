@@ -1,0 +1,6 @@
+refs: raw/target-kaya.png
+One single painting of ONE ROCK PILLAR on a plain, even, light grey background (#c8c8c8), nothing else in the picture, no ground plane, no shadow on the ground, no people, no text, no emblem.
+It will be turned into a real 3D model for the city-building game in the attached picture: same world, same palette, same painting: the look of an old hand-painted travel scroll through a mythical ancient Asia, watercolour and gouache washes, restrained natural colours, fine darker contours in the colour of the thing itself, no thick black outline. Believable, dignified proportions; NOT a toy, NOT cute, NOT glossy, NOT a photograph. Solid rock with real layers and edges.
+Light: soft, even, frontal, very weak shadows, no rim light, no coloured light, no mist.
+The whole object is in the picture with a margin, filling 85% of it. Seen from the front and 15 degrees from above. No ground, no soil, no plinth under it. It is:
+a free-standing sandstone pillar as in the misty canyon of the attached picture, two and a half times as high as wide: steep sides with vertical cracks and four or five uneven horizontal layers, some jutting out, broader at the foot, in warm greyed ochre with clay-brown layers; on top a flat cap with a low cushion of dark olive shrubs, one small hanging shrub halfway up. NO arch, NO striped candy colours, NO bright orange.

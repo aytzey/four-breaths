@@ -1,0 +1,6 @@
+refs: raw/target-kaya.png
+One single render of ONE VEHICLE without anybody in it on a plain, even, light grey background (#c8c8c8), nothing else in the picture, no ground plane, no shadow on the ground, no text.
+This picture will be turned into a real 3D model for the city-building game in the attached picture (same world, same colours, same painted finish): high-end stylised 3D game asset with hand-painted texture detail, big clear chunky shapes, thick solid forms, a strong silhouette that reads from far above, very thick masts, poles and wheels, sails as thick solid curved boards, no thin ropes, no rigging, no flags. NOT a photograph, NOT a flat drawing, no outline, no cel shading, no glossy plastic. An original design, not from any known film, series or game.
+Light: soft, even, frontal studio light, very weak shadows, no rim light, no coloured light.
+The whole object is in the picture with a margin, filling 85% of it. Seen from the front corner at about 35 degrees to the side and 25 degrees from above. No water, no ground under it. It is:
+a two-wheeled wooden hand and ox cart: thick plank box, two big solid wooden wheels, two thick shafts pointing forward level, loaded with three big terracotta jars and two rice sacks.

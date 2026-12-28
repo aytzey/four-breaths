@@ -1,0 +1,17 @@
+{
+	"FileVersion": 3,
+	"EngineAssociation": "",
+	"Category": "",
+	"Description": "Four Breaths",
+	"Modules": [ { "Name": "Nefes", "Type": "Runtime", "LoadingPhase": "PostConfigInit" } ],
+	"DisableEnginePluginsByDefault": true,
+	"Plugins": [
+		{ "Name": "ProceduralMeshComponent", "Enabled": true },
+		{ "Name": "PythonScriptPlugin", "Enabled": true, "TargetAllowList": [ "Editor" ] },
+		{ "Name": "EditorScriptingUtilities", "Enabled": true, "TargetAllowList": [ "Editor" ] },
+		{ "Name": "Interchange", "Enabled": true, "TargetAllowList": [ "Editor" ] },
+		{ "Name": "InterchangeEditor", "Enabled": true, "TargetAllowList": [ "Editor" ] },
+		{ "Name": "InterchangeAssets", "Enabled": true, "TargetAllowList": [ "Editor" ] },
+		{ "Name": "TextureFormatOodle", "Enabled": true, "TargetAllowList": [ "Editor" ] }
+	]
+}

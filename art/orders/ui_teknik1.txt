@@ -1,0 +1,21 @@
+refs: raw/ui_mal1.png
+A sheet of 16 separate small pictures for the interface of a calm city-building and crafting game, in a strict grid of 4 columns and 4 rows, 1024x1024 square. names: 4 128 (the words in square brackets are names for you: write NO letters, numbers or labels anywhere in the picture).
+The ground of the whole sheet is one single, perfectly flat, pure magenta (#FF00FF), without paper texture, without gradient, without shadows, frames, lines or cells. Every picture stands alone in the middle of its own cell and fills about 70% of it, with wide empty magenta gaps on all sides; nothing touches or crosses into a neighbour's cell. No magenta, pink or violet light on the things themselves.
+One hand for all: thick gouache painting, warm, a little textured, few big shapes, clear light from the upper left, soft painted edge, a slightly darker rim in the object's own colour that keeps it readable on cream paper as well as on dark wood; strong silhouette, one clear thing for each cell, readable when it is only 40 pixels wide. Not a photograph, not 3D plastic, no black outline, no cast shadow, no sparkles. An original design, not from any known film, series or game.
+Every cell holds one round, thick, slightly uneven painted wooden token, all sixteen of the same size, filling 78% of the cell. The disc of row 1 is deep vermilion red (#A8322A), of row 2 deep sea blue (#2E6C96), of row 3 moss and jade green (#4E7F4C), of row 4 warm saffron yellow (#E0A038). On the disc, large and simple, one clear picture of the work of a hand craft, in cream, gold and the natural colours of things, with strong contrast to the disc; it may reach a little over the rim. The words before the colon only explain, paint what comes after it. Paint in exactly the same hand, paint, light and size of things as the attached sheet. The cells, row by row from the left:
+[teknik_tavla] warming metal through: a glowing orange steel bar lying across three small flames
+[teknik_erit] melting: a small crucible pouring a thick stream of glowing golden melt
+[teknik_firinla] firing in a kiln: a round domed clay kiln with a glowing arched mouth
+[teknik_tutsule] smoking: a bundle of leaves hanging over embers in thick curls of pale smoke
+[teknik_suver] quenching: a glowing hot blade dipped with its tip into a bowl of water, thick white steam
+[teknik_demle] brewing: a round teapot pouring into a small cup
+[teknik_boya] dyeing: a hand lifting a cream cloth out of a pot, its lower half dyed deep blue
+[teknik_dondur] freezing: one big pale-blue six-armed ice crystal on a block of ice
+[teknik_dov] hammering: a heavy hammer striking on an anvil
+[teknik_ogut] grinding: a stone mortar with a pestle, yellow powder in it
+[teknik_yogur] kneading: two hands pressing into a big soft cream lump of dough
+[teknik_oy] carving: a chisel cutting a curled shaving from a block of wood
+[teknik_kurut] drying: three big leaves hanging on a line, the sun behind them
+[teknik_ufle] blowing: a glass-maker's pipe with a round pale-green glass bubble at its end
+[teknik_egir] spinning: a wooden drop spindle with a full belly of cream thread
+[teknik_doku] weaving: a small wooden loom frame with a half finished striped cloth

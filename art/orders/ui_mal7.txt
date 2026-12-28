@@ -1,0 +1,21 @@
+refs: raw/ui_mal1.png
+A sheet of 16 separate small pictures for the interface of a calm city-building and crafting game, in a strict grid of 4 columns and 4 rows, 1024x1024 square. names: 4 128 (the words in square brackets are names for you: write NO letters, numbers or labels anywhere in the picture).
+The ground of the whole sheet is one single, perfectly flat, pure magenta (#FF00FF), without paper texture, without gradient, without shadows, frames, lines or cells. Every picture stands alone in the middle of its own cell and fills about 70% of it, with wide empty magenta gaps on all sides; nothing touches or crosses into a neighbour's cell. No magenta, pink or violet light on the things themselves.
+One hand for all: thick gouache painting, warm, a little textured, few big shapes, clear light from the upper left, soft painted edge, a slightly darker rim in the object's own colour that keeps it readable on cream paper as well as on dark wood; strong silhouette, one clear thing for each cell, readable when it is only 40 pixels wide. Not a photograph, not 3D plastic, no black outline, no cast shadow, no sparkles. An original design, not from any known film, series or game.
+Paint in exactly the same hand, paint, light and size of things as the attached sheet. The cells, row by row from the left:
+[mal_curuf] a bubbly, holey dark-grey lump of furnace slag with one orange-brown edge
+[mal_tas_yunu] a fluffy grey-brown tuft of rock wool lying on a dark stone
+[mal_cinlayan_komur] two sticks of smooth silvery-black charcoal crossed, with a metallic shine
+[mal_ak_kul] a small open clay bowl full of fine white ash with a bird feather on it
+[mal_cam_isi] a small heap of velvety deep-black soot powder with a pine cone beside it
+[mal_gece_murekkebi] a black ink stick with a golden moon crescent on it, lying on a stone rubbing dish with shining black ink
+[mal_isli_cay] a small dark-brown wooden box of black twisted tea leaves with a charred pine twig on top
+[mal_kehribar_sekeri] three clear orange-gold sugar candies, one on a little wooden stick
+[mal_yanik_seker] a small copper pan with dark brown, shining, bubbling caramel
+[mal_koz_tozu] a wooden spoon heaped with dark-red smoked chilli powder
+[mal_senlik_tozu] an open striped paper bag full of coral-red powder with golden sparks in it
+[mal_kirk_kat_lak] a round shining deep-red lacquer box, the broken edge of the lid showing many thin layers
+[mal_oyma_lak] a deep-red lacquer box carved all over with leaves and waves in relief
+[mal_altin_yagmuru] a black lacquer box lid sprinkled with fine golden dust like a night sky
+[mal_mine] a round copper brooch with a blue and white enamel flower
+[mal_buhar_tasi] a pile of grey round stones, wet, with water drops running down them, a small wooden ladle of water beside them
